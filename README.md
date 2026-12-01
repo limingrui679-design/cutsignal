@@ -1,5 +1,7 @@
 # CutSignal
 
+[Open the results explorer](https://limingrui679-design.github.io/cutsignal/)
+
 **Read a weight trend alongside training performance and the cost of a weekly food plan.**
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg)](https://www.python.org/)
