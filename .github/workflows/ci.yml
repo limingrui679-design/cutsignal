@@ -29,6 +29,12 @@ jobs:
         run: python -m pip install --upgrade pip 'setuptools>=83,<85' && python -m pip install -e '.[dev]'
       - name: Verify exact checkout
         run: python scripts/verify_project.py
+      - name: Repeat the two-period Fitabase comparison
+        if: matrix.python-version == '3.12'
+        run: |
+          curl -fsSL --retry 3 --max-time 200 https://zenodo.org/api/records/53894/files/mturkfitbit_export_3.12.16-4.11.16.zip/content -o "$RUNNER_TEMP/march.zip"
+          curl -fsSL --retry 3 --max-time 200 https://zenodo.org/api/records/53894/files/mturkfitbit_export_4.12.16-5.12.16.zip/content -o "$RUNNER_TEMP/april.zip"
+          python scripts/weight_periods.py "$RUNNER_TEMP/march.zip" "$RUNNER_TEMP/april.zip"
       - name: Require full engineering score
         run: python scripts/score_project.py
       - name: Upload machine evidence

@@ -1,0 +1,47 @@
+{
+  "shared_contributors": 6,
+  "periods": [
+    {
+      "period": "March-April",
+      "raw_records": 33,
+      "contributors": 11,
+      "eligible_people": 2,
+      "predictions": 17,
+      "scores": {
+        "window": {
+          "persistence_mae_kg": 0.44705873,
+          "particle_mae_kg": 0.40139894,
+          "equal_mix_mae_kg": 0.42422884,
+          "online_mix_mae_kg": 0.42506388
+        },
+        "person": {
+          "persistence_mae_kg": 0.45909084,
+          "particle_mae_kg": 0.41563985,
+          "equal_mix_mae_kg": 0.43736534,
+          "online_mix_mae_kg": 0.43865484
+        }
+      }
+    },
+    {
+      "period": "April-May",
+      "raw_records": 67,
+      "contributors": 8,
+      "eligible_people": 3,
+      "predictions": 50,
+      "scores": {
+        "window": {
+          "persistence_mae_kg": 0.35000023,
+          "particle_mae_kg": 0.32829528,
+          "equal_mix_mae_kg": 0.33281988,
+          "online_mix_mae_kg": 0.33207719
+        },
+        "person": {
+          "persistence_mae_kg": 0.37160557,
+          "particle_mae_kg": 0.4272113,
+          "equal_mix_mae_kg": 0.39545404,
+          "online_mix_mae_kg": 0.39485069
+        }
+      }
+    }
+  ]
+}
