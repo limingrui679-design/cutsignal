@@ -21,7 +21,9 @@ The food planner answers a practical follow-up. Given a budget and a set of nutr
 [Tutorial](docs/TUTORIAL.md) · [Benchmarks](docs/BENCHMARKS.md) ·
 [Troubleshooting](docs/TROUBLESHOOTING.md) · [Audit ledger](docs/PROJECT_AUDIT.md)
 
-![CutSignal evidence-gated analytics overview](docs/assets/cutsignal-overview.svg)
+![Changes in prediction error when fitting equal observation and participant weights](showcase/weighting.png)
+
+Across 50 eligible Fitabase forecasts, the online mixture improved on the last reading by 0.018 kg per forecast. Giving each of the three people equal weight reversed that result to a 0.023 kg loss. Across the three possible participant omissions, the equally weighted gain ranged from −0.053 to +0.025 kg. [Replay the comparison](https://limingrui679-design.github.io/cutsignal/) · [Recompute from Fitabase](scripts/weight_sensitivity.py)
 
 On 50 public Fitabase forecasts, the benchmark compares persistence, particle estimates and an online blend that learns from each person’s past errors. [See the paired results](docs/DATA_SOURCES.md#choosing-a-forecaster-before-the-next-weigh-in).
 

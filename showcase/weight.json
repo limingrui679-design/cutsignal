@@ -1,0 +1,56 @@
+{
+  "window": {
+    "full": {
+      "persistence_mae_kg": 0.35000022888183624,
+      "particle_mae_kg": 0.3282952757259109,
+      "equal_mix_mae_kg": 0.33281988014611147,
+      "online_mix_mae_kg": 0.3320771926300931
+    },
+    "leave_one_out": {
+      "persistence_mae_kg": [
+        0.0,
+        0.0
+      ],
+      "particle_mae_kg": [
+        -0.006340643642390675,
+        0.034477077104013376
+      ],
+      "equal_mix_mae_kg": [
+        0.007267612146037272,
+        0.02285612941256021
+      ],
+      "online_mix_mae_kg": [
+        0.004963153129758757,
+        0.023659707515489903
+      ]
+    }
+  },
+  "person": {
+    "full": {
+      "persistence_mae_kg": 0.37160557203612427,
+      "particle_mae_kg": 0.42721130285885384,
+      "equal_mix_mae_kg": 0.3954540418550854,
+      "online_mix_mae_kg": 0.39485069466738193
+    },
+    "leave_one_out": {
+      "persistence_mae_kg": [
+        0.0,
+        0.0
+      ],
+      "particle_mae_kg": [
+        -0.11362588964898951,
+        0.03562979127422772
+      ],
+      "equal_mix_mae_kg": [
+        -0.051207387693945505,
+        0.023746489025721074
+      ],
+      "online_mix_mae_kg": [
+        -0.05277769279984246,
+        0.025010853092203522
+      ]
+    }
+  },
+  "participants": 3,
+  "predictions": 50
+}
