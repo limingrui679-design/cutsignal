@@ -293,7 +293,7 @@ def main() -> int:
         "missing": [relative for relative in required_docs if not (ROOT / relative).is_file()],
     }
     semantic_requirements = {
-        "README.md": ["share-safe", "cases verify", "not an exhaustive Pareto frontier"],
+        "PROJECT_GUIDE.md": ["share-safe", "cases verify", "not an exhaustive Pareto frontier"],
         "docs/METHODS.md": [
             "linked particle",
             "empirical Bayes",
