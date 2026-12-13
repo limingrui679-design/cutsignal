@@ -8,6 +8,10 @@ Can a trend model predict the next weigh-in more accurately than the last readin
 
 Across 50 eligible predictions from three people, the online mixture improved mean absolute error by 0.018 kg per prediction. Giving each person equal weight reversed the result to a 0.023 kg loss. The explorer lets you omit one person at a time and inspect the range of paired differences. [Source and eligibility rules](docs/DATA_SOURCES.md)
 
+**[Test a second dataset ↗](https://limingrui679-design.github.io/cutsignal/stress.html)** · 12 people · 695 readings · 63 days
+
+On an independent dataset, an adaptive blend lowered person-weighted absolute error from 0.411 to 0.398 kg over 659 predictions. Seven of the twelve people saw smaller errors. [Methods and results](validation/README.md)
+
 ## Do the results repeat in the earlier release?
 
 The March–April Fitabase release contributes another **17** eligible predictions from **two** people. Giving each person equal weight, the online mix reduced next-weigh-in error by **0.0204 kg** in that period and raised it by **0.0232 kg** in April–May. Six contributors appear in both source files. The comparison tests calendar sensitivity within the same study, and the explorer shows the number of eligible people under each result. [Compare collection periods](https://limingrui679-design.github.io/cutsignal/#follow-up) · [Data and replay instructions](docs/DATA_SOURCES.md#replication-across-both-fitabase-releases)

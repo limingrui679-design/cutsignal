@@ -100,3 +100,6 @@
     grid-template-columns: minmax(5.4rem, 1.1fr) minmax(1.4rem, 1fr) auto;
   }
 }
+
+.intro > a.study-jump {display:inline-flex;align-items:center;min-height:44px;margin:0 22px 0 0}
+.intro h1 {text-wrap:balance;hyphens:manual}

@@ -35,6 +35,12 @@ jobs:
           curl -fsSL --retry 3 --max-time 200 https://zenodo.org/api/records/53894/files/mturkfitbit_export_3.12.16-4.11.16.zip/content -o "$RUNNER_TEMP/march.zip"
           curl -fsSL --retry 3 --max-time 200 https://zenodo.org/api/records/53894/files/mturkfitbit_export_4.12.16-5.12.16.zip/content -o "$RUNNER_TEMP/april.zip"
           python scripts/weight_periods.py "$RUNNER_TEMP/march.zip" "$RUNNER_TEMP/april.zip"
+      - name: Reproduce the external Krone S1 forecast comparison
+        if: matrix.python-version == '3.12'
+        run: |
+          curl -fsSL --retry 3 --max-time 180 'https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0232680.s001' -o "$RUNNER_TEMP/krone-s1.csv"
+          python validation/replay.py "$RUNNER_TEMP/krone-s1.csv" --check
+          cmp validation/results.json showcase/stress.json
       - name: Require full engineering score
         run: python scripts/score_project.py
       - name: Upload machine evidence
