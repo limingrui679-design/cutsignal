@@ -12,6 +12,10 @@ Across 50 eligible predictions from three people, the online mixture improved me
 
 On an independent dataset, an adaptive blend lowered person-weighted absolute error from 0.411 to 0.398 kg over 659 predictions. Seven of the twelve people saw smaller errors. [Methods and results](validation/README.md)
 
+**[Compare six years ↗](https://limingrui679-design.github.io/cutsignal/transfer.html)** · 6 calendar years · 1,175 forecasts · 4 sampling schedules
+
+Across six years of one independent diary, the adaptive blend cuts mean absolute error from 0.401 to 0.381 kg. The gain appears in every year and narrows to 0.003 kg in 2025. [Methods and results](transfer/README.md)
+
 ## Do the results repeat in the earlier release?
 
 The March–April Fitabase release contributes another **17** eligible predictions from **two** people. Giving each person equal weight, the online mix reduced next-weigh-in error by **0.0204 kg** in that period and raised it by **0.0232 kg** in April–May. Six contributors appear in both source files. The comparison tests calendar sensitivity within the same study, and the explorer shows the number of eligible people under each result. [Compare collection periods](https://limingrui679-design.github.io/cutsignal/#follow-up) · [Data and replay instructions](docs/DATA_SOURCES.md#replication-across-both-fitabase-releases)

@@ -40,6 +40,9 @@ jobs:
         run: |
           curl -fsSL --retry 3 --max-time 180 'https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0232680.s001' -o "$RUNNER_TEMP/krone-s1.csv"
           python validation/replay.py "$RUNNER_TEMP/krone-s1.csv" --check
+          curl -fsSL --retry 3 --max-time 180 'https://raw.githubusercontent.com/Lucent/health-data/3b9a8955650090bee712ccabe0d0786ec134757f/weight/weight.csv' -o "$RUNNER_TEMP/weight.csv"
+          python transfer/replay.py "$RUNNER_TEMP/weight.csv" "$RUNNER_TEMP/krone-s1.csv" --check
+          cmp transfer/results.json showcase/transfer.json
           cmp validation/results.json showcase/stress.json
       - name: Require full engineering score
         run: python scripts/score_project.py
