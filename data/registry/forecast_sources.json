@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "fitabase-1": {
+      "credit": "Furberg et al., Fitabase MTurk, March–April 2016",
+      "url": "https://zenodo.org/api/records/53894/files/mturkfitbit_export_3.12.16-4.11.16.zip/content",
+      "terms": "CC BY 4.0",
+      "digest_scope": "Uncompressed weightLogInfo_merged.csv member",
+      "sha256": "1110804fd9d08e2ed3677eddcb96d60d54927ea3ec113992e0ab754147dd8559",
+      "attribution": "https://zenodo.org/records/53894"
+    },
+    "fitabase-2": {
+      "credit": "Furberg et al., Fitabase MTurk, April–May 2016",
+      "url": "https://zenodo.org/api/records/53894/files/mturkfitbit_export_4.12.16-5.12.16.zip/content",
+      "terms": "CC BY 4.0",
+      "digest_scope": "Uncompressed weightLogInfo_merged.csv member",
+      "sha256": "50b40176f926562e1a522dcb4e75f30c4f04441a7d5b8e570f704b1fbab2b738",
+      "attribution": "https://zenodo.org/records/53894"
+    },
+    "krone": {
+      "credit": "Krone et al., PLOS ONE, S1",
+      "url": "https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0232680.s001",
+      "terms": "CC BY",
+      "digest_scope": "Supplementary CSV bytes",
+      "sha256": "bab8ba05988432190a1a04fddf8d040f0cfaa962c2ef5f996561416cf1ab6b7e",
+      "attribution": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0232680"
+    },
+    "diary": {
+      "credit": "Lucent, health-data, weight diary",
+      "url": "https://raw.githubusercontent.com/Lucent/health-data/3b9a8955650090bee712ccabe0d0786ec134757f/weight/weight.csv",
+      "terms": "Public diary. Aggregate analysis only. No redistribution rights assumed.",
+      "digest_scope": "CSV at the pinned revision",
+      "sha256": "0a6cd5875b4276519fea9617b51f8de6108f4bf25898c9994c31d7ac898a16d6"
+    },
+    "renpho": {
+      "credit": "S. K. Larroque, non24-body-weight v7",
+      "url": "https://ndownloader.figshare.com/files/34438829",
+      "terms": "CC BY 4.0",
+      "digest_scope": "English FeelFit CSV bytes",
+      "sha256": "06eb61d89b76f99121766cfdaa99f1b867812c50d2f56353ab8549030ab3fe0b",
+      "attribution": "https://doi.org/10.6084/m9.figshare.14650542.v7"
+    },
+    "withings": {
+      "credit": "Hernandez et al., VITALISE Living Labs",
+      "url": "https://zenodo.org/api/records/10777370/files/weight-2023-04-21-2023-10-20-37e23d5a-1901-4ce3-bcac-f4ea36bc0b1d.json/content",
+      "terms": "CC BY 4.0",
+      "digest_scope": "Withings JSON bytes",
+      "sha256": "80c4eac7368aad68a6ee600248d8dec24dc1506c5e267f4bf121b28ce48aacc2",
+      "attribution": "https://doi.org/10.5281/zenodo.10777370"
+    },
+    "ipf": {
+      "credit": "OpenPowerlifting, TidyTuesday IPF snapshot (2019-10-08)",
+      "url": "https://raw.githubusercontent.com/rfordatascience/tidytuesday/1c95f5460b12a76d775c1f37e9aaaed87c9f7d62/data/2019/2019-10-08/ipf_lifts.csv",
+      "terms": "OpenPowerlifting competition data dedication. Aggregate profiles only.",
+      "digest_scope": "CSV at the pinned revision",
+      "sha256": "4dbfcdc6dd88729903695b6be942dbf63bb20500ae00f6e9b080e58a6ca8ed5c",
+      "attribution": "https://openpowerlifting.gitlab.io/opl-csv/"
+    },
+    "pair-summary": {
+      "credit": "Patrick Lehmann, Obseed paired comparison",
+      "url": "https://www.obseed.me/en/blog/2026-10-two-scales-body-fat",
+      "terms": "Public charts. Aggregate analysis only. No redistribution rights assumed.",
+      "digest_scope": "Canonical JSON of the selected chart metric, without HTML",
+      "sha256": "4404077b12c1882d60ef032d2a37f083733cc4d2dc9a320f9e5eaaf3f482b95e"
+    },
+    "daily-chart": {
+      "credit": "Patrick Lehmann, Obseed daily series",
+      "url": "https://www.obseed.me/en/blog/2026-10-scale-daily-noise",
+      "terms": "Public charts. Aggregate analysis only. No redistribution rights assumed.",
+      "digest_scope": "Canonical JSON of the selected chart metric, without HTML",
+      "sha256": "b4ee52c1e6c5d93f28f30510b8c21ec7ae0fb619aed01ffbae419550f6479983"
+    },
+    "pmdata": {
+      "credit": "Thambawita et al., PMData",
+      "url": "https://huggingface.co/datasets/aai530-group6/pmdata/tree/2c97bcd6713edd075e1d88fa8401ca0b881c9464",
+      "terms": "CC BY 4.0",
+      "digest_scope": "Concatenate 15 daily-report files in directory order, verified against the Simula archive",
+      "sha256": "9ea7d79a6134333ced2de684ff7c25245222eb0e68e0d314faf740ead2132d6f",
+      "attribution": "https://datasets.simula.no/pmdata/"
+    },
+    "mimic": {
+      "credit": "Johnson et al., MIMIC-IV Clinical Database Demo v2.2",
+      "url": "https://physionet.org/files/mimic-iv-demo/2.2/hosp/omr.csv.gz",
+      "terms": "ODbL 1.0",
+      "digest_scope": "Compressed outpatient measurement file bytes",
+      "sha256": "6d7c69dbb2c79b9d1de7d1e68f3424ad248821d7c074dc6537d7290774af39b9",
+      "attribution": "https://doi.org/10.13026/dp1f-ex47"
+    }
+  },
+  "replays": {
+    "scripts/weight_periods.py": {
+      "inputs": [
+        "fitabase-1",
+        "fitabase-2"
+      ],
+      "unit": "Participant and prediction within each release",
+      "comparison": "Same protocol in adjacent periods. Shared contributors stay explicit.",
+      "protocol": "docs/DATA_SOURCES.md",
+      "report": "showcase/periods.json",
+      "counts": {
+        "periods.0.predictions": 17,
+        "periods.1.predictions": 50,
+        "shared_contributors": 6
+      },
+      "report_sha256": "ce656f2f243af321cfb0170815a17892c64e759808a2271e8d0f7b2ee00fa962"
+    },
+    "scripts/weight_sensitivity.py": {
+      "inputs": [
+        "fitabase-2"
+      ],
+      "unit": "Participant versus prediction",
+      "comparison": "Drop one person at a time in the second release.",
+      "protocol": "docs/DATA_SOURCES.md",
+      "report": "showcase/weight.json",
+      "counts": {
+        "participants": 3,
+        "predictions": 50
+      },
+      "report_sha256": "dc76e7a9ec4629647598374fc8aff274f007b11f1aceece6bfb2f092b1b79d18"
+    },
+    "validation/replay.py": {
+      "inputs": [
+        "krone"
+      ],
+      "unit": "Person within the study",
+      "comparison": "Predict from previous observations and inspect the post-gap subset.",
+      "protocol": "validation/README.md",
+      "report": "validation/results.json",
+      "counts": {
+        "rows.1.people": 12,
+        "rows.1.n": 659,
+        "rows.0.n": 20
+      },
+      "report_sha256": "85bb54147aed2b8fe265ac8a1df0e41fb6bb75137b722eba29526d11d2180ab5"
+    },
+    "transfer/replay.py": {
+      "inputs": [
+        "diary",
+        "krone"
+      ],
+      "unit": "Year for one diary, person for S1",
+      "comparison": "Six complete years plus a separate spacing sensitivity on S1.",
+      "protocol": "transfer/README.md",
+      "report": "transfer/results.json",
+      "counts": {
+        "readings": 1252,
+        "rows.6.n": 1175
+      },
+      "report_sha256": "95b87512f4ed74acf6ecba46b2ba13e052997e0bb4063af141625ac2944ea437"
+    },
+    "transfer/natural.py": {
+      "inputs": [
+        "renpho",
+        "withings"
+      ],
+      "unit": "Observed day within each single-person export",
+      "comparison": "Hold gaps intact. Compare restart and continuous rules against the last reading.",
+      "protocol": "transfer/NATURAL.md",
+      "report": "transfer/natural.json",
+      "counts": {
+        "RENPHO.first.all.targets": 545,
+        "Withings.first.all.targets": 25
+      },
+      "report_sha256": "5c569ee9fbe9d6c4454ce4282d8ea1d1d3a365cec72ca951626ac928bbbe6d52"
+    },
+    "transfer/competition.py": {
+      "inputs": [
+        "ipf"
+      ],
+      "unit": "One fifth adult meet per eligible profile",
+      "comparison": "Forecast from four earlier meets. Group by time since the fourth.",
+      "protocol": "transfer/COMPETITION.md",
+      "report": "transfer/competition.json",
+      "counts": {
+        "all.profiles": 1631,
+        "up_to_180_days.profiles": 246,
+        "over_180_days.profiles": 1385
+      },
+      "report_sha256": "a3b48969bde9ebaa5132cdc938062b56c63e60cda4d4cbf68dee4966149c2427"
+    },
+    "transfer/paired_scales.py": {
+      "inputs": [
+        "pair-summary",
+        "daily-chart"
+      ],
+      "unit": "Paired morning or separate single-scale target",
+      "comparison": "Estimate offset on earlier mornings. Score later summaries and keep hypothetical switches separate.",
+      "protocol": "transfer/PAIRED_SCALES.md",
+      "report": "transfer/paired_scales.json",
+      "counts": {
+        "people": 1,
+        "before.n": 401,
+        "after.n": 233,
+        "withings_only.eligible": 80
+      },
+      "report_sha256": "5a304d4674ff75b7b677971a71bcd33abac6d01105f424232cf56fd842df9100"
+    },
+    "transfer/pmdata.py": {
+      "inputs": [
+        "pmdata"
+      ],
+      "unit": "Diary and eligible report",
+      "comparison": "Hold out later reports and learn the donor rule from other diaries, respecting submission time.",
+      "protocol": "transfer/PMDATA.md",
+      "report": "transfer/pmdata.json",
+      "counts": {
+        "by_following_day.all.people": 15,
+        "by_following_day.all.targets": 537,
+        "same_day_only.all.targets": 298
+      },
+      "report_sha256": "6c5b35d64e30c6c1f525c3744907d4f36762cedca67ec77e900c0fc171b98ba8"
+    },
+    "transfer/sparse.py": {
+      "inputs": [
+        "mimic"
+      ],
+      "unit": "Person and eligible chart date",
+      "comparison": "Require long sparse histories before each target. Keep shifted dates within person.",
+      "protocol": "transfer/SPARSE.md",
+      "report": "transfer/sparse.json",
+      "counts": {
+        "all.people": 29,
+        "all.targets": 584,
+        "first_per_person.targets": 29
+      },
+      "report_sha256": "6c0d7322beb4224a8f31ce02229c7e92852138d32778ff33a9183840370126a8"
+    }
+  }
+}

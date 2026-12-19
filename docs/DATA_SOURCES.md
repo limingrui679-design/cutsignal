@@ -66,3 +66,34 @@ On the April–May Fitabase file (SHA-256 `50b40176f926562e1a522dcb4e75f30c4f044
 ## Replication across both Fitabase releases
 
 Download both original zip archives from [Zenodo record 53894](https://zenodo.org/records/53894). Install the project from source, then run `python scripts/weight_periods.py march-april.zip april-may.zip`. The script checks the extracted CSV hashes, restarts every history at the beginning of each release and reuses the original eligibility and persistence, particle and mixing rules. Each source contributor is counted before eligibility filtering. Six IDs reappear across releases, so comparisons concern two collection periods with overlapping contributors. Only aggregate counts and errors are published.
+
+## Public forecast evidence
+
+The [forecast registry](../data/registry/forecast_sources.json) links 11 public inputs to
+nine analyses. Its input count includes two Fitabase periods and two separate chart
+payloads. Several studies reuse observations. Treat people, profiles, days and forecast
+targets as distinct units.
+
+Run `python scripts/verify_forecast_sources.py` from the checkout for a network-free
+check of input digests, reader coverage, registered sample counts and the exact aggregate
+outputs. The original [source registry](../data/registry/sources.yml) covers the core
+adapters and demo. Neither check retrieves raw data.
+
+The [Python 3.12 workflow](../.github/workflows/ci.yml) also recomputes the registered
+outputs from published sources. Each reader checks the digest of the input it actually
+uses. Fitabase hashes the CSV member inside each ZIP. PMData hashes the concatenated
+reports in directory order. The paired-scale reader hashes only canonical chart values,
+so unrelated changes to the surrounding page do not change the input.
+
+| Comparison | Reproduction notes | What stays separate |
+| --- | --- | --- |
+| Two Fitabase releases and April–May participant weighting | `python scripts/weight_periods.py march.zip april.zip --check-weights` | The second check recomputes the full and leave-one-out estimates to eight decimal places. Six people occur in both source files. |
+| Krone S1 and the long diary | [S1 study](../validation/README.md) · [Year and spacing analysis](../transfer/README.md) | A single diary spans six years. The S1 spacing analysis reuses the study participants. |
+| Two household scale exports and a paired comparison | [Natural gaps](../transfer/NATURAL.md) · [Paired mornings](../transfer/PAIRED_SCALES.md) | One paired comparison supplies summary statistics. Its separate daily series comes from one scale. |
+| Competition profiles | [Fifth-meet forecast](../transfer/COMPETITION.md) | A profile contributes one target. The task measures body weight at a meet, not exercise performance. |
+| Logs and outpatient measurements | [PMData](../transfer/PMDATA.md) · [MIMIC-IV demo](../transfer/SPARSE.md) | Diary submission times and shifted chart dates support different timing assumptions. |
+
+Keep original exports outside the repository. If an upstream source changes, inspect its
+terms, input bytes and affected comparisons before revising any digest. The
+[August audit follow-up](RELEASE_EVIDENCE.md) separates release checks from the scope
+of these forecasting experiments.

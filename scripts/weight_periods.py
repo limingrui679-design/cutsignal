@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from weight_sensitivity import estimate, grouped_errors
+from weight_sensitivity import estimate, grouped_errors, sensitivity
 
 FILES = [
     ("March-April", "1110804fd9d08e2ed3677eddcb96d60d54927ea3ec113992e0ab754147dd8559"),
@@ -18,7 +18,17 @@ FILES = [
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def evaluate(archives):
+def check_sensitivity(source):
+    # Use the same eight decimal places as the period comparison above.
+    def canonical(raw):
+        return json.loads(raw, parse_float=lambda value: round(float(value), 8))
+
+    saved = (ROOT / "showcase/weight.json").read_bytes()
+    if canonical(json.dumps(sensitivity(source))) != canonical(saved):
+        raise ValueError("April-May participant and leave-one-out summaries differ")
+
+
+def evaluate(archives, *, check_weights=False):
     results = []
     population = []
     for (period, digest), archive in zip(FILES, archives, strict=True):
@@ -33,6 +43,8 @@ def evaluate(archives):
             source = Path(tmp) / "weighins.csv"
             source.write_bytes(content)
             groups = grouped_errors(source)
+            if check_weights and period == "April-May":
+                check_sensitivity(source)
         results.append(
             dict(
                 period=period,
@@ -52,9 +64,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archives", nargs=2, type=Path)
     parser.add_argument("--write", action="store_true")
+    parser.add_argument("--check-weights", action="store_true", help="Also check the April-May leave-one-out display")
     args = parser.parse_args()
     dest = ROOT / "showcase/periods.json"
-    rendered = json.dumps(evaluate(args.archives), indent=2) + "\n"
+    rendered = json.dumps(evaluate(args.archives, check_weights=args.check_weights), indent=2) + "\n"
     if args.write:
         dest.write_text(rendered)
     elif dest.read_text() != rendered:

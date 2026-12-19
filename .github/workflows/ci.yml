@@ -29,12 +29,14 @@ jobs:
         run: python -m pip install --upgrade pip 'setuptools>=83,<85' && python -m pip install -e '.[dev]'
       - name: Verify exact checkout
         run: python scripts/verify_project.py
+      - name: Verify public forecast sources and aggregate bindings offline
+        run: python scripts/verify_forecast_sources.py
       - name: Repeat the two-period Fitabase comparison
         if: matrix.python-version == '3.12'
         run: |
           curl -fsSL --retry 3 --max-time 200 https://zenodo.org/api/records/53894/files/mturkfitbit_export_3.12.16-4.11.16.zip/content -o "$RUNNER_TEMP/march.zip"
           curl -fsSL --retry 3 --max-time 200 https://zenodo.org/api/records/53894/files/mturkfitbit_export_4.12.16-5.12.16.zip/content -o "$RUNNER_TEMP/april.zip"
-          python scripts/weight_periods.py "$RUNNER_TEMP/march.zip" "$RUNNER_TEMP/april.zip"
+          python scripts/weight_periods.py "$RUNNER_TEMP/march.zip" "$RUNNER_TEMP/april.zip" --check-weights
       - name: Reproduce the external Krone S1 forecast comparison
         if: matrix.python-version == '3.12'
         run: |
@@ -56,6 +58,16 @@ jobs:
       - name: Verify low-frequency histories in the MIMIC-IV open demo
         if: matrix.python-version == '3.12'
         run: python transfer/sparse.py --check
+      - name: Replay IPF fifth-meet forecasts from the pinned public snapshot
+        if: matrix.python-version == '3.12'
+        shell: bash
+        run: |
+          set -o pipefail
+          curl -fsSL --retry 3 --max-time 180 --max-filesize 16000000 'https://raw.githubusercontent.com/rfordatascience/tidytuesday/1c95f5460b12a76d775c1f37e9aaaed87c9f7d62/data/2019/2019-10-08/ipf_lifts.csv' |
+            python transfer/competition.py /dev/stdin --check
+      - name: Recompute the two published scale chart comparisons
+        if: matrix.python-version == '3.12'
+        run: python -m transfer.paired_scales --check
       - name: Require full engineering score
         run: python scripts/score_project.py
       - name: Upload machine evidence
