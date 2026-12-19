@@ -11,6 +11,8 @@ geographic and temporal check. They do not identify the cause of price changes.
 [Explore provinces and exclusions](https://limingrui679-design.github.io/cutsignal/basket.html) ·
 [Fixed input](panel.json) · [Computed results](results.json) · [Replay](study.py)
 
+[Full cost and tolerance frontier](FRONTIER.md) · [Interactive budget comparison](https://limingrui679-design.github.io/cutsignal/frontier.html)
+
 ## What was held out
 
 Each fold uses 216 observed price vectors from the other nine provinces in

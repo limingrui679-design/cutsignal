@@ -26,6 +26,10 @@ In [two controlled studies](transfer/strength/README.md) we withheld later exerc
 
 Across 220 later province-months, the basic selection matched the cheapest feasible basket in every case. Only **134** fit a budget set 10% above the earlier mean. The explorer lets you change the province, budget and selection rule, then remove one category to see when the newer nutrient file overturns a decision.
 
+[Explore the cost–resilience trade-off](https://limingrui679-design.github.io/cutsignal/frontier.html) · [Exact frontier and cross-checks](transfer/basket/FRONTIER.md)
+
+A weighted score missed **1,408 of 2,119 efficient choices** across 120 hypothetical exclusions. At a 2% spending allowance the full search increased resilience in ten cases. With 10% in reserve for later prices, those changes lost seven joint passes. The explorer shows which substitutions account for the difference.
+
 ## Can a recent trend predict the following fortnight?
 
 Holding weight constant had lower person-weighted error than extrapolating the estimated trend in all three [recorded-data comparisons](transfer/plateau/README.md). With intake missing, all 94 eligible histories triggered a request for more data. On nine windows with intake, two five-seed panels had no jointly retained action under a [unanimity rule](transfer/consensus/README.md). The model's latent plateau probability remains uncalibrated on these diaries.

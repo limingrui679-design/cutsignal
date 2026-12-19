@@ -12,7 +12,13 @@ secure-bootstrap commit reaching the public main branch and passing the required
 The [new experiments](DATA_SOURCES.md#public-forecast-evidence) evaluate the next
 observed weight. For example, the prior reading outperformed the adaptive forecast
 across 584 eligible targets from 29 people in the [sparse series](../transfer/SPARSE.md).
-They leave the calibration of plateau probabilities, controlled strength measurements
-and regional food availability open. Independent reproduction by another reviewer
+The [later CI run](https://github.com/limingrui679-design/cutsignal/actions/runs/50492585214)
+on `3e77efd` also checks [two controlled strength studies](../transfer/strength/README.md)
+and [observed prices in ten Canadian provinces](../transfer/basket/README.md).
+On 24 lifters the set-based bench estimate missed by 2.47 kg on average,
+compared with 2.29 kg for carrying forward the first direct measurement.
+The [new frontier study](../transfer/basket/FRONTIER.md) evaluates hypothetical
+exclusions against later prices. Store-level stock and calibration against
+independently observed plateau labels remain open. Independent reproduction by another reviewer
 and evidence of real use also remain outstanding. The [engineering score](SCORING.md)
 continues to measure the checks that run on a particular checkout.

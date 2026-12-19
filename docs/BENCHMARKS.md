@@ -33,9 +33,10 @@ scale. No code, copy, or visual identity was mechanically copied.
   CutSignal keeps JSON receipts, scenario assertions, solver gaps, and independent feasibility checks.
 - wger's public advisory and Open Food Facts' data caveats reinforce that privacy/security and source
   quality need operational controls. CutSignal bounds food API bodies and preserves unit/source fields.
-- None of these projects can supply CutSignal's missing external calibration, controlled strength
-  validation, regional food verification, real-user usability evidence, or prospective outcomes.
-  Repository polish cannot close those evidence gaps.
+- The [strength tests](../transfer/strength/README.md) use two controlled datasets. The
+  [basket study](../transfer/basket/FRONTIER.md) uses held-out Canadian prices.
+  Neither observes individual store stock or latent plateau labels. Prospective
+  outcomes and direct usability evidence remain separate questions.
 
 ## Selection limits
 

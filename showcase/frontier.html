@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a weighted score misses · CutSignal</title>
+<meta name="description" content="Compare every efficient one-day basket with those a weighted score can select. Recheck both choices on revised data and 22 later months of prices.">
+<link rel="stylesheet" href="basket.css">
+<link rel="stylesheet" href="frontier.css">
+<script src="frontier.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#controls">Skip to controls</a>
+<header><a href="./">CutSignal</a><a href="basket.html">← Province price study</a></header>
+<main>
+<section class="hero">
+<div><p class="label">Canadian baskets &nbsp; / &nbsp; Decisions under uncertainty</p>
+<h1>What a weighted score misses</h1></div>
+<p>A single score that rewards resilience and penalises cost can miss useful choices. Across 120 simulated exclusions it missed <strong>1,408 of 2,119</strong> efficient options. Did those extra options help when prices changed?</p>
+</section>
+<section id="controls" aria-labelledby="choice">
+<h2 id="choice">Choose a budget, then check the outcome</h2>
+<p>Set a limit on spending above the cheapest available basket. Each rule chooses the basket that can tolerate the largest percentage change in any one category’s nutrient values within that limit.</p>
+<div class="inputs" hidden id="inputs">
+<label>Held-out province<select id="province"></select></label>
+<label>Remove a category<select id="omit"></select></label>
+<label>Extra at selection<select id="premium"></select></label>
+<label>Later budget buffer<select id="buffer"></select></label>
+</div>
+<p role="status" id="status">Loading the 130 comparisons…</p>
+<div id="results" hidden>
+<div class="comparison">
+<figure><figcaption>Change tolerated in one category (%)</figcaption>
+<button id="extent" type="button" aria-controls="chartArea">Show full range</button>
+<svg id="chartArea" role="img" aria-labelledby="figureText"></svg>
+<p class="key"><span>● Weighted score can select</span> <span>◇ Missed by any weight</span></p>
+<p id="figureText"></p></figure>
+<div class="readout">
+<p class="label" id="place"></p>
+<p id="limit"></p>
+<table><caption>Two choices, same spending limit</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">All options</th><th scope="col">Weighted¹</th></tr></thead>
+<tbody id="comparison"></tbody></table>
+<p id="outcome"></p>
+<p class="fine">¹ The best option under the limit across <em>all</em> linear weights, including ties. Both rules use only earlier prices at selection.</p>
+</div></div>
+<details id="details"><summary>Inspect the selected baskets</summary>
+<p>Counts are portions in a one-day optimisation example. See the <a href="https://github.com/limingrui679-design/cutsignal/blob/main/transfer/basket/sources.py">package and portion conversions</a>.</p>
+<table><thead><tr><th scope="col">Category</th><th scope="col">All options</th><th scope="col">Weighted</th></tr></thead><tbody id="counts"></tbody></table>
+</details>
+<details><summary>Read all chart points as a table</summary>
+<table><thead><tr><th scope="col">Extra cost</th><th scope="col">Tolerance</th><th scope="col">Weighted?</th><th scope="col">Passes</th></tr></thead><tbody id="points"></tbody></table>
+</details>
+</div>
+<noscript>For the full study, see the methods and results below. Enable JavaScript to change the example.</noscript>
+</section>
+<section aria-labelledby="across">
+<h2 id="across">Does the extra choice pay off?</h2>
+<p>Each table entry counts later months that met both the budget and revised nutrient constraints. These 2,640 comparisons reuse the same 220 province-months across 12 hypothetical exclusions each.</p>
+<div class="tables">
+<table><caption id="aggregate">All 120 exclusions</caption><thead><tr><th scope="col">Extra</th><th scope="col">All options</th><th scope="col">Weighted</th><th scope="col">Change</th></tr></thead>
+<tbody id="summary"></tbody></table>
+<div><p class="label">What changed in the 2% comparison?</p>
+<p>Only the ten scenarios without frozen peas selected a different basket. With a 10% later buffer, the extra tolerance cost seven passes across three provinces. Larger margins can leave less money for later price rises.</p></div>
+</div>
+</section>
+<section class="sources">
+<h2>Two budgets, two decisions</h2>
+<p><strong>At selection</strong> the extra allowance is relative to the cheapest basket after any removal. Each estimate uses 216 monthly price vectors from the other nine provinces in 2023–24. The demo cap of CAD 14 still applies.</p>
+<p><strong>At evaluation</strong> the buffer is relative to the original cheapest basket before removal. That keeps a common budget across all exclusions. Both plans face 22 monthly prices in the held-out province from January 2025 to October 2026 and a separate nutrient database revision.</p>
+<p>The prices are observed category averages, prorated to portions. Missing items and nutrient shifts are stress tests. These comparisons cannot measure shop stock or household purchases.</p>
+<nav aria-label="Reproduce this study"><a href="https://github.com/limingrui679-design/cutsignal/blob/main/transfer/basket/FRONTIER.md">Methods and checks</a><a href="frontier.json" download>Download all results (JSON)</a><a href="basket.html">Original basket study</a></nav>
+</section>
+</main>
+</body>
+</html>

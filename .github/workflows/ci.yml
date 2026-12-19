@@ -97,6 +97,9 @@ jobs:
           python -B -m unittest transfer.basket.test_study
           python -B -m transfer.basket.study --check
           cmp transfer/basket/results.json showcase/basket.json
+          python -B -m unittest transfer.basket.test_frontier
+          python -B -m transfer.basket.frontier --check
+          cmp transfer/basket/frontier.json showcase/frontier.json
       - name: Require full engineering score
         run: python scripts/score_project.py
       - name: Upload machine evidence
