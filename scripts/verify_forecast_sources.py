@@ -164,7 +164,13 @@ def validate(registry, root=ROOT):
         natural == {label: sources[label.lower()]["sha256"] for label in ("RENPHO", "Withings")},
         "Scale source labels disagree",
     )
-    for stem, copy in (("validation", "stress"), ("transfer", "transfer")):
+    parent = replays["transfer/plateau/study.py"]["report_sha256"]
+    consensus = load(root / "transfer/consensus/results.json")
+    require(consensus["parent_aggregate_sha256"] == parent, "Seed panel references a different trend report")
+    require(consensus["digest"] == sources["diet-2018"]["sha256"], "Seed panel uses a different diary")
+    guided = root / "transfer/consensus/guided.json"
+    require(aggregate_bytes(guided) == aggregate_bytes(root / "showcase/guided.json"), "Sampler explorer copy changed")
+    for stem, copy in (("validation", "stress"), ("transfer", "transfer"), ("transfer/strength", "strength")):
         require(
             aggregate_bytes(root / stem / "results.json") == aggregate_bytes(root / f"showcase/{copy}.json"),
             f"{stem}: explorer copy changed",

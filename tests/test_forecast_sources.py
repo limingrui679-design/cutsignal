@@ -93,6 +93,25 @@ def test_duplicate_source_keys_rejected(tmp_path):
         load(bad)
 
 
+@pytest.mark.parametrize(
+    ("filename", "field", "message"),
+    [
+        ("transfer/consensus/results.json", "parent_aggregate_sha256", "Seed panel references"),
+        ("transfer/consensus/results.json", "digest", "Seed panel uses"),
+        ("showcase/guided.json", "seeds", "Sampler explorer"),
+        ("showcase/strength.json", "seed", "strength: explorer"),
+    ],
+)
+def test_offline_evidence_chain(monkeypatch, filename, field, message):
+    target = REGISTRY.parents[2] / filename
+    modified = load(target)
+    modified[field] = "stale"
+    original = Path.read_bytes
+    monkeypatch.setattr(Path, "read_bytes", lambda p: json.dumps(modified).encode() if p == target else original(p))
+    with pytest.raises(ValueError, match=message):
+        validate(load(REGISTRY))
+
+
 def test_crlf_checkout_keeps_aggregate_digests(monkeypatch):
     original = Path.read_bytes
     monkeypatch.setattr(Path, "read_bytes", lambda path: original(path).replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
