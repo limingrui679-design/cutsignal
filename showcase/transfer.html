@@ -46,6 +46,19 @@
 <p>Each diary represents one person. The lower error for each is in bold. Choosing the last daily reading instead preserves the overall ranking, but reverses the RENPHO result on long gaps.</p>
 <a href="https://github.com/limingrui679-design/cutsignal/blob/main/transfer/NATURAL.md">Inspect the gap breakdown and public inputs ↗</a>
 </section>
+<section class="card" aria-labelledby="competition">
+<h2 id="competition">What if the next weigh-in is a year away?</h2>
+<p>One fifth weigh-in per adult competition profile. The median interval was 364 days. These are competition records, separate from the home diaries.</p>
+<table><caption>Mean absolute error in kg · Lower is better</caption>
+<thead><tr><th scope="col">Interval</th><th scope="col">Profiles</th><th scope="col">Last reading</th><th scope="col">Median of three</th><th scope="col">Continuous</th></tr></thead>
+<tbody>
+<tr><th scope="row">8–180 days</th><td data-name="Profiles">246</td><td data-name="Last reading">1.182</td><td data-name="Median of three">1.768</td><td data-name="Continuous">1.185</td></tr>
+<tr><th scope="row">Over 180 days</th><td data-name="Profiles">1,385</td><td data-name="Last reading">2.260</td><td data-name="Median of three">2.829</td><td data-name="Continuous">2.281</td></tr>
+<tr><th scope="row">All</th><td data-name="Profiles">1,631</td><td data-name="Last reading">2.097</td><td data-name="Median of three">2.669</td><td data-name="Continuous">2.116</td></tr>
+</tbody></table>
+<p>The adaptive model won 383 comparisons, tied 912 and lost 336. Its average gain over the last reading was −0.019 kg. The paired 95% bootstrap interval spans zero (−0.066 to +0.020 kg).</p>
+<a href="https://github.com/limingrui679-design/cutsignal/blob/main/transfer/COMPETITION.md">Explore the sparse model and sampling rules ↗</a>
+</section>
 <nav class="links" aria-label="Evidence"><a href="transfer.json" download="cut-results.json">Download results ↓</a>
 <a href="https://github.com/limingrui679-design/cutsignal/tree/main/transfer">Reproduce this study ↗</a><a href="https://github.com/Lucent/health-data/tree/3b9a8955650090bee712ccabe0d0786ec134757f/weight">Source diary ↗</a><a href="stress.html">Previous study →</a></nav>
 <details><summary>How the comparison works</summary><ol><li>Use the earliest recorded value per day from the author’s consolidated series for six complete calendar years, 2020–25. Convert pounds to kilograms. Restart after gaps over seven days.</li><li>After three observations, forecast the next reading using the original filter and four alternatives. Update blend weights only after observing the target. Perturb future readings to verify identical prediction prefixes.</li><li>For Krone et al., thin the 12 original series at 1, 2, 3 and 7 days. Replay every offset separately and count each test date once per schedule. Average within person first. Omission ranges remove each participant once.</li></ol></details>

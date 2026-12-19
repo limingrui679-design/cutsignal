@@ -20,6 +20,10 @@ Across six years of one independent diary, the adaptive blend cuts mean absolute
 
 Two more public scale diaries add **570 forecast dates**, including **45 returns after more than a week**. Continuing the adaptive model across gaps beat the last reading on the sparse Withings series (0.456 vs 0.466 kg MAE), but not on the longer RENPHO series (0.512 vs 0.503 kg). Choosing the last rather than the first daily reading preserved this split. [Compare the three policies](transfer/NATURAL.md)
 
+## How far does the model travel?
+
+On **1,631 adult competition profiles**, the typical gap to the next weigh-in was 364 days. The last reading had lower error than the adaptive model (2.097 vs 2.116 kg), but the paired bootstrap interval includes zero. This tests a very different setting from home scales. [Inspect the long-gap experiment](transfer/COMPETITION.md)
+
 ## Do the results repeat in the earlier release?
 
 The March–April Fitabase release contributes another **17** eligible predictions from **two** people. Giving each person equal weight, the online mix reduced next-weigh-in error by **0.0204 kg** in that period and raised it by **0.0232 kg** in April–May. Six contributors appear in both source files. The comparison tests calendar sensitivity within the same study, and the explorer shows the number of eligible people under each result. [Compare collection periods](https://limingrui679-design.github.io/cutsignal/#follow-up) · [Data and replay instructions](docs/DATA_SOURCES.md#replication-across-both-fitabase-releases)

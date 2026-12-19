@@ -1,0 +1,98 @@
+{
+  "sha256": "4dbfcdc6dd88729903695b6be942dbf63bb20500ae00f6e9b080e58a6ca8ed5c",
+  "rows": 41152,
+  "seeds": [
+    20260820,
+    20260821,
+    20260822
+  ],
+  "methods": [
+    "Persistence",
+    "Last-three median",
+    "Continuous adaptive L1"
+  ],
+  "all": {
+    "profiles": 1631,
+    "gap_days": [
+      8,
+      364.0,
+      9923
+    ],
+    "mae_kg": [
+      2.09716,
+      2.66873,
+      2.11616
+    ],
+    "wins_ties_losses": [
+      383,
+      912,
+      336
+    ],
+    "paired_gain_kg": -0.019,
+    "bootstrap_95": [
+      -0.06577,
+      0.02044
+    ],
+    "seed_gains_kg": [
+      -0.019,
+      -0.02509,
+      -0.04909
+    ]
+  },
+  "up_to_180_days": {
+    "profiles": 246,
+    "gap_days": [
+      8,
+      97.0,
+      179
+    ],
+    "mae_kg": [
+      1.18171,
+      1.76825,
+      1.18547
+    ],
+    "wins_ties_losses": [
+      60,
+      152,
+      34
+    ],
+    "paired_gain_kg": -0.00376,
+    "bootstrap_95": [
+      -0.04235,
+      0.02544
+    ],
+    "seed_gains_kg": [
+      -0.00376,
+      -0.04105,
+      -0.06743
+    ]
+  },
+  "over_180_days": {
+    "profiles": 1385,
+    "gap_days": [
+      181,
+      369.0,
+      9923
+    ],
+    "mae_kg": [
+      2.25976,
+      2.82867,
+      2.28147
+    ],
+    "wins_ties_losses": [
+      323,
+      760,
+      302
+    ],
+    "paired_gain_kg": -0.02171,
+    "bootstrap_95": [
+      -0.07381,
+      0.02604
+    ],
+    "seed_gains_kg": [
+      -0.02171,
+      -0.02225,
+      -0.04583
+    ]
+  }
+}
