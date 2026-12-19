@@ -1,0 +1,86 @@
+{
+  "sources": {
+    "https://www.obseed.me/en/blog/2026-10-two-scales-body-fat": "4404077b12c1882d60ef032d2a37f083733cc4d2dc9a320f9e5eaaf3f482b95e",
+    "https://www.obseed.me/en/blog/2026-10-scale-daily-noise": "b4ee52c1e6c5d93f28f30510b8c21ec7ae0fb619aed01ffbae419550f6479983"
+  },
+  "people": 1,
+  "units": "Garmin Index minus Withings in kg",
+  "before": {
+    "n": 401,
+    "meanDiff": -0.17,
+    "sdDiff": 0.23,
+    "loaLow": -0.63,
+    "loaHigh": 0.28
+  },
+  "after": {
+    "n": 233,
+    "meanDiff": -0.18,
+    "sdDiff": 0.24,
+    "loaLow": -0.65,
+    "loaHigh": 0.3
+  },
+  "alignment": {
+    "add_to_garmin_kg": 0.17,
+    "held_out_mean_difference_kg": -0.01,
+    "mse_reduction_kg2": 0.0323,
+    "mse_reduction_rounding_range_kg2": [
+      0.0306,
+      0.034
+    ]
+  },
+  "illustrative_mae_gains_kg_not_observations": [
+    -0.045966,
+    0.063476
+  ],
+  "withings_only": {
+    "recorded_days": 83,
+    "eligible": 80,
+    "next_day": 79,
+    "mae_last_adaptive_kg": [
+      0.441375,
+      0.403518
+    ],
+    "gain_by_20_target_block_kg": [
+      0.009521,
+      0.07526,
+      0.038601,
+      0.028048
+    ]
+  },
+  "hypothetical_first_switch": {
+    "raw": {
+      "offset_range_kg": [
+        -0.65,
+        0.3
+      ],
+      "min_max_gain_kg": [
+        -0.005256,
+        0.056986
+      ],
+      "day_specific_min_max_gain_kg": [
+        -0.050599,
+        0.102329
+      ],
+      "crossings_inside_segments_kg": [
+        -0.526716
+      ],
+      "zero_knots_kg": []
+    },
+    "aligned": {
+      "offset_range_kg": [
+        -0.48,
+        0.47
+      ],
+      "min_max_gain_kg": [
+        0.005792,
+        0.062918
+      ],
+      "day_specific_min_max_gain_kg": [
+        -0.044208,
+        0.112917
+      ],
+      "crossings_inside_segments_kg": [],
+      "zero_knots_kg": []
+    }
+  }
+}

@@ -16,6 +16,10 @@ On an independent dataset, an adaptive blend lowered person-weighted absolute er
 
 Across six years of one independent diary, the adaptive blend cuts mean absolute error from 0.401 to 0.381 kg. The gain appears in every year and narrows to 0.003 kg in 2025. [Methods and results](transfer/README.md)
 
+## When the same person uses two scales
+
+[634 paired mornings](transfer/PAIRED_SCALES.md) show how an offset learned on the first 401 mornings moved the mean difference from −0.18 to about −0.01 kg on the next 233. The spread stayed the same. On 80 separate forecast targets from one of those scales, the adaptive model reduced MAE from 0.441 to 0.404 kg. [Inspect the switch scenarios](https://limingrui679-design.github.io/cutsignal/transfer.html#paired-scales)
+
 ## What happens after a real break in weighing?
 
 Two more public scale diaries add **570 forecast dates**, including **45 returns after more than a week**. Continuing the adaptive model across gaps beat the last reading on the sparse Withings series (0.456 vs 0.466 kg MAE), but not on the longer RENPHO series (0.512 vs 0.503 kg). Choosing the last rather than the first daily reading preserved this split. [Compare the three policies](transfer/NATURAL.md)

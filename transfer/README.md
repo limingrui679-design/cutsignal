@@ -1,5 +1,7 @@
 # Does the next reading get easier to predict?
 
+[Two scales on the same morning](PAIRED_SCALES.md) · 401 early pairs and 233 later pairs · a separate single-device forecast and a first-switch sensitivity analysis.
+
 **Follow-up:** [Two new scale exports with real gaps of up to 62 days](NATURAL.md) test whether restarting still helps when the comparison includes days the original model skipped.
 
 6 calendar years · 1,175 forecasts · 4 sampling schedules
