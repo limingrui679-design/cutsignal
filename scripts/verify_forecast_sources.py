@@ -132,6 +132,10 @@ def validate(registry, root=ROOT):
         declared = {sources[key]["sha256"] for key in replay["inputs"]}
         require(len(declared) == len(replay["inputs"]), f"{runner}: duplicate input")
         actual = pins(path)
+        if runner == "transfer/intervals.py":
+            for shared in ("validation/replay.py", "transfer/replay.py", "transfer/natural.py", "transfer/pmdata.py"):
+                actual.update(pins(root / shared))
+            require('python -B -m transfer.intervals "$RUNNER_TEMP" --check' in workflow, "Missing interval replay")
         if runner == "transfer/consensus/guided.py":
             actual.update(pins(root / "transfer/plateau/study.py"))
             require("python -B -m transfer.consensus.guided --check" in workflow, "Missing guided replay")
@@ -163,6 +167,20 @@ def validate(registry, root=ROOT):
     require(
         natural == {label: sources[label.lower()]["sha256"] for label in ("RENPHO", "Withings")},
         "Scale source labels disagree",
+    )
+    require(
+        load(root / "transfer/intervals.json")["sources"]
+        == {
+            field: sources[key]["sha256"]
+            for field, key in (
+                ("s1", "krone"),
+                ("lucent", "diary"),
+                ("pmdata", "pmdata"),
+                ("renpho", "renpho"),
+                ("withings", "withings"),
+            )
+        },
+        "Intervals: input labels or digests changed",
     )
     parent = replays["transfer/plateau/study.py"]["report_sha256"]
     consensus = load(root / "transfer/consensus/results.json")

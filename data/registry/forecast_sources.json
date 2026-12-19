@@ -172,6 +172,30 @@
       },
       "report_sha256": "95b87512f4ed74acf6ecba46b2ba13e052997e0bb4063af141625ac2944ea437"
     },
+    "transfer/intervals.py": {
+      "inputs": [
+        "krone",
+        "pmdata",
+        "diary",
+        "renpho",
+        "withings"
+      ],
+      "unit": "Next recorded weight, scored within diaries and then averaged across diaries by source",
+      "comparison": "Hold each point forecast fixed and compare donor and locally updated 90% prediction intervals.",
+      "protocol": "transfer/INTERVALS.md",
+      "report": "transfer/intervals.json",
+      "counts": {
+        "calibration.diaries": 12,
+        "calibration.targets": 659,
+        "tests.pmdata.all.targets": 980,
+        "tests.pmdata.all.diaries": 15,
+        "tests.pmdata.jan_feb.targets": 537,
+        "tests.lucent.all.targets": 1249,
+        "tests.renpho.all.targets": 545,
+        "tests.withings.all.targets": 25
+      },
+      "report_sha256": "fe8e191341e5ba2df1bd8518807fdb5e56dc4f7066d3dfa39de0ca86cacb434a"
+    },
     "transfer/natural.py": {
       "inputs": [
         "renpho",

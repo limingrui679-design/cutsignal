@@ -44,6 +44,8 @@ Holding weight constant had lower person-weighted error than extrapolating the e
 
 Two more public scale diaries add **570 forecast dates**, including **45 returns after more than a week**. Continuing the adaptive model across gaps beat the last reading on the sparse Withings series (0.456 vs 0.466 kg MAE), but not on the longer RENPHO series (0.512 vs 0.503 kg). Choosing the last rather than the first daily reading preserved this split. [Compare the three policies](transfer/NATURAL.md)
 
+[Do 90% intervals travel across diaries?](transfer/INTERVALS.md) Updating the radius with a person's earlier errors raised average coverage from 82.69% to 89.88% on 15 PMData diaries. On the 25-date Withings test the same rule missed four dates, up from two.
+
 ## Can another person's diary tell us when to use a trend?
 
 [15 PMData diaries](https://limingrui679-design.github.io/cutsignal/transfer.html#diaries) contribute 537 held-out reports. For each person, a rule learned from other people's earlier reports chose between the adaptive forecast and the last available weight. Its mean absolute error was 0.30402 kg versus 0.30461 kg for the last reading. The paired interval includes zero. [How we accounted for late submissions](transfer/PMDATA.md) · [Thambawita et al., PMData](https://doi.org/10.1145/3339825.3394926) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

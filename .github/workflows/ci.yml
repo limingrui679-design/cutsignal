@@ -55,6 +55,9 @@ jobs:
       - name: Replay the PMData diary holdout against pinned source bytes
         if: matrix.python-version == '3.12'
         run: python transfer/pmdata.py --check
+      - name: Check forecast intervals on four independent source files or collections
+        if: matrix.python-version == '3.12'
+        run: python -B -m transfer.intervals "$RUNNER_TEMP" --check
       - name: Verify low-frequency histories in the MIMIC-IV open demo
         if: matrix.python-version == '3.12'
         run: python transfer/sparse.py --check

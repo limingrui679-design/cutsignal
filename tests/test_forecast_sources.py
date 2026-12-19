@@ -10,7 +10,7 @@ from scripts.verify_forecast_sources import REGISTRY, load, validate
 
 
 def test_forecast_sources_and_reports():
-    assert validate(load(REGISTRY)) == {"inputs": 14, "replays": 12, "offline": True}
+    assert validate(load(REGISTRY)) == {"inputs": 14, "replays": 13, "offline": True}
 
 
 def test_swapped_strength_digest():
@@ -115,4 +115,18 @@ def test_offline_evidence_chain(monkeypatch, filename, field, message):
 def test_crlf_checkout_keeps_aggregate_digests(monkeypatch):
     original = Path.read_bytes
     monkeypatch.setattr(Path, "read_bytes", lambda path: original(path).replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
-    assert validate(load(REGISTRY))["replays"] == 12
+    assert validate(load(REGISTRY))["replays"] == 13
+
+
+def test_interval_labels_are_bound_even_if_aggregate_digest_is_rebuilt(monkeypatch):
+    registry = load(REGISTRY)
+    location = REGISTRY.parents[2] / "transfer/intervals.json"
+    record = load(location)
+    pins = record["sources"]
+    pins["renpho"], pins["withings"] = pins["withings"], pins["renpho"]
+    raw = json.dumps(record).encode()
+    registry["replays"]["transfer/intervals.py"]["report_sha256"] = hashlib.sha256(raw).hexdigest()
+    original = Path.read_bytes
+    monkeypatch.setattr(Path, "read_bytes", lambda p: raw if p == location else original(p))
+    with pytest.raises(ValueError, match="input labels"):
+        validate(registry)
