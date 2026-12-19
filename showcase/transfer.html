@@ -59,6 +59,22 @@
 <p>Each diary represents one person. The lower error for each is in bold. Choosing the last daily reading instead preserves the overall ranking, but reverses the RENPHO result on long gaps.</p>
 <a href="https://github.com/limingrui679-design/cutsignal/blob/main/transfer/NATURAL.md">Inspect the gap breakdown and public inputs ↗</a>
 </section>
+<section class="card" aria-labelledby="diaries">
+<p class="kicker">15 diaries · 537 held-out reports · January and February 2020</p>
+<h2 id="diaries">What if yesterday’s report arrived this afternoon?</h2>
+<p>Each forecast used only reports available before that day began. We also tried a rule that learned from other people’s earlier diaries when to trust a trend. It chose the trend on 39 dates and kept the last available reading on the rest.</p>
+<table><caption>Mean absolute error in kg · Lower is better</caption>
+<thead><tr><th scope="col">Policy</th><th scope="col">Equal weight per person</th><th scope="col">Equal weight per report</th></tr></thead>
+<tbody>
+<tr><th scope="row">Last available reading</th><td data-name="Per person">0.30461</td><td data-name="Per report">0.29348</td></tr>
+<tr><th scope="row">Continuous blend</th><td data-name="Per person">0.30637</td><td data-name="Per report">0.29302</td></tr>
+<tr><th scope="row">Restart after a week</th><td data-name="Per person">0.30242</td><td data-name="Per report">0.29106</td></tr>
+<tr><th scope="row">Choice from other diaries</th><td data-name="Per person">0.30402</td><td data-name="Per report">0.29262</td></tr>
+</tbody></table>
+<p>The learned rule’s gain over the last reading was 0.00059 kg per person. Resampling whole diaries gave a 95% interval from −0.00506 to 0.00573 kg. These reports leave the ranking uncertain.</p>
+<details><summary>What changes with same-day reporting?</summary><p>Keeping only weights submitted on the day they describe leaves 298 test reports from 12 people. The rule always chose the last reading. Its error was 0.42647 kg, compared with 0.45931 kg for the continuous blend.</p></details>
+<div class="links"><a href="https://github.com/limingrui679-design/cutsignal/blob/main/transfer/PMDATA.md">Timing rules and paired comparison ↗</a><a href="https://doi.org/10.1145/3339825.3394926">Thambawita et al., PMData ↗</a><a href="https://creativecommons.org/licenses/by/4.0/">Adapted under CC BY 4.0 ↗</a></div>
+</section>
 <section class="card" aria-labelledby="competition">
 <h2 id="competition">What if the next weigh-in is a year away?</h2>
 <p>One fifth weigh-in per adult competition profile. The median interval was 364 days. These are competition records, separate from the home diaries.</p>

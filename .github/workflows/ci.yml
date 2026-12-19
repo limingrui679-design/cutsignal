@@ -50,6 +50,9 @@ jobs:
           curl -fsSL --retry 3 --max-time 120 'https://ndownloader.figshare.com/files/34438829' -o "$RUNNER_TEMP/scale.csv"
           curl -fsSL --retry 3 --max-time 120 'https://zenodo.org/api/records/10777370/files/weight-2023-04-21-2023-10-20-37e23d5a-1901-4ce3-bcac-f4ea36bc0b1d.json/content' -o "$RUNNER_TEMP/vitalise.json"
           python transfer/natural.py "$RUNNER_TEMP/scale.csv" "$RUNNER_TEMP/vitalise.json" --check
+      - name: Replay the PMData diary holdout against pinned source bytes
+        if: matrix.python-version == '3.12'
+        run: python transfer/pmdata.py --check
       - name: Require full engineering score
         run: python scripts/score_project.py
       - name: Upload machine evidence

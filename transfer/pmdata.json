@@ -1,0 +1,264 @@
+{
+  "sha256": "9ea7d79a6134333ced2de684ff7c25245222eb0e68e0d314faf740ead2132d6f",
+  "mirror_revision": "2c97bcd6713edd075e1d88fa8401ca0b881c9464",
+  "split": "2020-01-01",
+  "seed": 20261219,
+  "by_following_day": {
+    "audit": {
+      "forms": 1569,
+      "missing": 274,
+      "outside_window": 203,
+      "duplicates": 58,
+      "dates": 1034,
+      "warmup": 47,
+      "asof_replayed": 267,
+      "late_label": 7
+    },
+    "training_targets": 443,
+    "training_people": 15,
+    "after_week": 12,
+    "all": {
+      "people": 15,
+      "targets": 537,
+      "resamples": 5000,
+      "donor_selected_adaptive": 39,
+      "last_mae_kg": 0.30461,
+      "adaptive": {
+        "mae_kg": 0.30637,
+        "gain_kg": -0.00176,
+        "gain_95_kg": [
+          -0.01057,
+          0.00757
+        ],
+        "people_improved": 4,
+        "pooled_mae_kg": 0.29302
+      },
+      "restart": {
+        "mae_kg": 0.30242,
+        "gain_kg": 0.00219,
+        "gain_95_kg": [
+          -0.00744,
+          0.01264
+        ],
+        "people_improved": 5,
+        "pooled_mae_kg": 0.29106
+      },
+      "donor_choice": {
+        "mae_kg": 0.30402,
+        "gain_kg": 0.00059,
+        "gain_95_kg": [
+          -0.00506,
+          0.00573
+        ],
+        "people_improved": 1,
+        "pooled_mae_kg": 0.29262
+      },
+      "pooled_last_mae_kg": 0.29348
+    },
+    "next_day": {
+      "people": 12,
+      "targets": 248,
+      "resamples": 5000,
+      "donor_selected_adaptive": 39,
+      "last_mae_kg": 0.22561,
+      "adaptive": {
+        "mae_kg": 0.22765,
+        "gain_kg": -0.00204,
+        "gain_95_kg": [
+          -0.01911,
+          0.01343
+        ],
+        "people_improved": 3,
+        "pooled_mae_kg": 0.19734
+      },
+      "restart": {
+        "mae_kg": 0.22147,
+        "gain_kg": 0.00414,
+        "gain_95_kg": [
+          -0.00623,
+          0.01613
+        ],
+        "people_improved": 3,
+        "pooled_mae_kg": 0.19678
+      },
+      "donor_choice": {
+        "mae_kg": 0.2246,
+        "gain_kg": 0.00102,
+        "gain_95_kg": [
+          -0.01743,
+          0.00783
+        ],
+        "people_improved": 1,
+        "pooled_mae_kg": 0.20257
+      },
+      "pooled_last_mae_kg": 0.20444
+    },
+    "later": {
+      "people": 15,
+      "targets": 289,
+      "resamples": 5000,
+      "donor_selected_adaptive": 0,
+      "last_mae_kg": 0.31989,
+      "adaptive": {
+        "mae_kg": 0.32716,
+        "gain_kg": -0.00726,
+        "gain_95_kg": [
+          -0.01472,
+          0.00067
+        ],
+        "people_improved": 2,
+        "pooled_mae_kg": 0.37513
+      },
+      "restart": {
+        "mae_kg": 0.32392,
+        "gain_kg": -0.00403,
+        "gain_95_kg": [
+          -0.01348,
+          0.00634
+        ],
+        "people_improved": 3,
+        "pooled_mae_kg": 0.37196
+      },
+      "donor_choice": {
+        "mae_kg": 0.31989,
+        "gain_kg": 0.0,
+        "gain_95_kg": [
+          -0.00746,
+          0.00165
+        ],
+        "people_improved": 0,
+        "pooled_mae_kg": 0.3699
+      },
+      "pooled_last_mae_kg": 0.3699
+    }
+  },
+  "same_day_only": {
+    "audit": {
+      "forms": 1569,
+      "missing": 274,
+      "outside_window": 696,
+      "duplicates": 13,
+      "dates": 586,
+      "warmup": 39,
+      "asof_replayed": 0,
+      "late_label": 0
+    },
+    "training_targets": 249,
+    "training_people": 11,
+    "after_week": 13,
+    "all": {
+      "people": 12,
+      "targets": 298,
+      "resamples": 5000,
+      "donor_selected_adaptive": 0,
+      "last_mae_kg": 0.42647,
+      "adaptive": {
+        "mae_kg": 0.45931,
+        "gain_kg": -0.03284,
+        "gain_95_kg": [
+          -0.06661,
+          -0.00318
+        ],
+        "people_improved": 2,
+        "pooled_mae_kg": 0.23767
+      },
+      "restart": {
+        "mae_kg": 0.43292,
+        "gain_kg": -0.00645,
+        "gain_95_kg": [
+          -0.02044,
+          0.00545
+        ],
+        "people_improved": 2,
+        "pooled_mae_kg": 0.23504
+      },
+      "donor_choice": {
+        "mae_kg": 0.42647,
+        "gain_kg": 0.0,
+        "gain_95_kg": [
+          -0.0165,
+          0.00707
+        ],
+        "people_improved": 0,
+        "pooled_mae_kg": 0.23188
+      },
+      "pooled_last_mae_kg": 0.23188
+    },
+    "next_day": {
+      "people": 9,
+      "targets": 209,
+      "resamples": 5000,
+      "donor_selected_adaptive": 0,
+      "last_mae_kg": 0.22235,
+      "adaptive": {
+        "mae_kg": 0.19957,
+        "gain_kg": 0.02277,
+        "gain_95_kg": [
+          -0.00374,
+          0.06292
+        ],
+        "people_improved": 4,
+        "pooled_mae_kg": 0.17548
+      },
+      "restart": {
+        "mae_kg": 0.21844,
+        "gain_kg": 0.0039,
+        "gain_95_kg": [
+          -0.00781,
+          0.01767
+        ],
+        "people_improved": 3,
+        "pooled_mae_kg": 0.1767
+      },
+      "donor_choice": {
+        "mae_kg": 0.22235,
+        "gain_kg": 0.0,
+        "gain_95_kg": [
+          0.0,
+          0.04861
+        ],
+        "people_improved": 0,
+        "pooled_mae_kg": 0.1823
+      },
+      "pooled_last_mae_kg": 0.1823
+    },
+    "later": {
+      "people": 12,
+      "targets": 89,
+      "resamples": 5000,
+      "donor_selected_adaptive": 0,
+      "last_mae_kg": 0.45963,
+      "adaptive": {
+        "mae_kg": 0.50637,
+        "gain_kg": -0.04674,
+        "gain_95_kg": [
+          -0.07697,
+          -0.01913
+        ],
+        "people_improved": 0,
+        "pooled_mae_kg": 0.38371
+      },
+      "restart": {
+        "mae_kg": 0.47697,
+        "gain_kg": -0.01734,
+        "gain_95_kg": [
+          -0.03158,
+          -0.00522
+        ],
+        "people_improved": 0,
+        "pooled_mae_kg": 0.37205
+      },
+      "donor_choice": {
+        "mae_kg": 0.45963,
+        "gain_kg": 0.0,
+        "gain_95_kg": [
+          -0.02189,
+          0.0
+        ],
+        "people_improved": 0,
+        "pooled_mae_kg": 0.34831
+      },
+      "pooled_last_mae_kg": 0.34831
+    }
+  }
+}
