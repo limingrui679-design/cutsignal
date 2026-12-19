@@ -1,5 +1,10 @@
 # Methods
 
+Two follow-up checks use unchanged defaults. The [guided sampler](../transfer/consensus/GUIDED.md)
+conditions the trend and fluid innovations together, with the importance weights checked against
+direct integration. The [controlled strength replay](../transfer/strength/README.md) separates
+predictions from measured lifts and reports the fraction of people eligible for an estimate.
+
 CutSignal is a decision-support prototype. Its uncertainty intervals describe this model under its
 assumptions; they are not clinical reference intervals and do not prove a biological mechanism.
 Algorithm provenance and transfer limits are mapped in [Method references](REFERENCES.md) and the

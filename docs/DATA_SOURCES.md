@@ -69,8 +69,9 @@ Download both original zip archives from [Zenodo record 53894](https://zenodo.or
 
 ## Public forecast evidence
 
-The [forecast registry](../data/registry/forecast_sources.json) links 12 public inputs to
-ten analyses. Its input count includes two Fitabase periods and two separate chart
+The [forecast registry](../data/registry/forecast_sources.json) links 14 public inputs to
+12 analyses. These include two [strength workbooks](../transfer/strength/README.md),
+a [sampler comparison](../transfer/consensus/GUIDED.md), two Fitabase periods and two separate chart
 payloads. Several studies reuse observations. Treat people, profiles, days and forecast
 targets as distinct units.
 

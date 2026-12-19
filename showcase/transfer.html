@@ -108,8 +108,22 @@
 <p>On 27 later PMData windows, holding weight constant gave the lowest error at 0.318 kg per week. Extending the particle estimate gave 0.359 and extending a fitted line gave 0.550. Each person has equal weight. A flat line also led on the other two sources.</p>
 <p>In all 94 histories missing intake, the model asked for more data. With intake logged, two individual runs gave different decisions on five of nine dates. Requiring unanimous agreement within each five-run group withheld 16 of 18 results. No date retained decisions from both groups.</p>
 <p>Increasing the particle count from 4,000 to 8,000 to 16,000 reduced the number of action disagreements from 183 to 138 to 130. Those 405 comparisons reuse the same nine dates, with 45 pairs of seeds per date. At 16,000 particles, every seed agreed on just two dates.</p>
+<p><a href="sampling.html">Compare the two samplers</a> with the same data. At 4,000 particles, guidance cut disagreements to 92 of 405 pairs. Data requests rose to 62 of 90 runs. A flat trend still had the smallest error across all three sources.</p>
 <p>These follow-ups measure weight on a scale. They cannot verify the hidden trend that the model estimates.</p>
 <nav class="links" aria-label="Trend evidence"><a href="https://github.com/limingrui679-design/cutsignal/tree/main/transfer/plateau">Inspect three sources</a><a href="https://github.com/limingrui679-design/cutsignal/tree/main/transfer/consensus">Inspect repeatability</a><a href="https://github.com/limingrui679-design/cutsignal/blob/main/transfer/consensus/PARTICLE_COUNTS.md">Compare particle counts</a><a href="basket.html">Compare Canadian food costs</a></nav></section>
+<section class="card" id="strength" aria-labelledby="strength-title">
+<p class="kicker">Measured lifts · Two controlled studies</p>
+<h2 id="strength-title">Can earlier sets predict the next strength test?</h2>
+<p>Across 24 lifters, the set-based estimate missed the next measured bench maximum by 2.47 kg on average. Carrying forward the first test missed by 2.29 kg. The paired interval for the difference includes zero. Two sessions were too few to estimate a trend for any lifter.</p>
+<p>A second study had six sessions. We estimated trends using the first four, then compared them with changes between the last two direct tests. The table gives equal weight to each eligible person.</p>
+<table><caption>Error in change per session · percentage points of initial strength</caption>
+<thead><tr><th scope="col">Lift</th><th scope="col">Eligible</th><th scope="col">No change</th><th scope="col">Trend</th></tr></thead>
+<tbody><tr><th scope="row">Bench press</th><td>26 / 26</td><td>1.92</td><td>3.34</td></tr>
+<tr><th scope="row">Leg press</th><td>18 / 26</td><td>4.80</td><td>4.83</td></tr></tbody></table>
+<details><summary>Why did eight lifters drop out?</summary>
+<p>The method requires four usable sessions and excludes sets with more than 15 completed repetitions. Using the point when lifters reported four reps left brought all 26 into the leg press analysis. Among the original 18, error rose from 4.83 to 5.53 points.</p></details>
+<nav class="links" aria-label="Strength evidence"><a href="strength.json" download="cutsignal-strength.json">Download strength results</a><a href="https://github.com/limingrui679-design/cutsignal/tree/main/transfer/strength">Methods and sources</a></nav>
+</section>
 <nav class="links" aria-label="Evidence"><a href="transfer.json" download="cut-results.json">Download results ↓</a>
 <a href="https://github.com/limingrui679-design/cutsignal/tree/main/transfer">Reproduce this study ↗</a><a href="https://github.com/Lucent/health-data/tree/3b9a8955650090bee712ccabe0d0786ec134757f/weight">Source diary ↗</a><a href="stress.html">Previous study →</a></nav>
 <details><summary>How the comparison works</summary><ol><li>Use the earliest recorded value per day from the author’s consolidated series for six complete calendar years, 2020–25. Convert pounds to kilograms. Restart after gaps over seven days.</li><li>After three observations, forecast the next reading using the original filter and four alternatives. Update blend weights only after observing the target. Perturb future readings to verify identical prediction prefixes.</li><li>For Krone et al., thin the 12 original series at 1, 2, 3 and 7 days. Replay every offset separately and count each test date once per schedule. Average within person first. Omission ranges remove each participant once.</li></ol></details>

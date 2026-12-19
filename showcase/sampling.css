@@ -1,0 +1,22 @@
+[hidden]{display:none!important}
+.heading label{flex:0 1 205px}
+.hero h1{font-size:clamp(40px,5.6vw,73px)}
+.numbers strong{font-size:clamp(36px,3.6vw,51px)}
+#mix,#notice{font-size:16px;color:var(--green)}
+#study .plot{align-self:center}
+.bars>div{display:grid;grid-template-columns:1fr auto;gap:6px 8px;margin:0 0 17px;align-items:baseline}
+.bars i{grid-column:1/-1;display:block;background:#e7decc}
+.bars span{display:block;height:12px;background:var(--rust)}
+.bars .accent span{background:var(--green)}
+.bars strong{font-weight:700;text-align:right}
+.bars b{font-weight:500}
+.bars{margin:14px 0 16px}
+th:first-child{width:55%}
+.forecast-grid{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:24px;margin:24px 0}
+figure,.comparison{margin:0;padding:20px;background:#fffdf9;border:1px solid var(--line)}
+figcaption{font-weight:700}
+.bars div:last-child,.bars:last-child,.comparison p:last-child{margin-bottom:0}
+.comparison{border-top:4px solid var(--green)}
+#gain{font:normal 26px/1.2 Georgia,serif}
+#interval{font-size:15px}
+@media(max-width:740px){.forecast-grid{grid-template-columns:1fr;gap:12px}.bars strong,.bars b,table{font-size:14px}figure,.comparison{padding:14px}.heading label{flex-basis:100%}}

@@ -24,9 +24,9 @@ class Draw(NamedTuple):
     ancestors: int
 
 
-def run_once(history, seed, particles):
+def run_once(history, seed, particles, *, proposal="bootstrap"):
     base = study.CONFIG
-    cfg = base.filter.model_copy(update={"particles": particles, "random_seed": seed})
+    cfg = base.filter.model_copy(update={"particles": particles, "random_seed": seed, "proposal": proposal})
     result = study.analyze_cut(history, base.model_copy(update={"filter": cfg}))
     lo, hi = result.latest_tdee_interval_kcal
     study.require(result.days == 21 and result.end_date == history[-1].date, "Cutoff moved")

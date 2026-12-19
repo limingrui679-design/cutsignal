@@ -9,6 +9,7 @@
     "cut_config": {
       "filter": {
         "particles": 4000,
+        "proposal": "bootstrap",
         "initial_tdee_kcal": 2200,
         "initial_tdee_sd": 450,
         "tdee_random_walk_sd": 18,

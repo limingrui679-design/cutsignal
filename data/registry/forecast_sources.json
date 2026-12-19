@@ -93,6 +93,22 @@
       "digest_scope": "Uncompressed diet_data.csv member",
       "sha256": "5487b8e84b0ebdbf477f65d5b025cab0e0e60c8a2cbc05389d48c2697427594c",
       "attribution": "https://www.kaggle.com/datasets/chrisbow/2018-calorie-exercise-and-weight-changes"
+    },
+    "mitter": {
+      "credit": "Mitter et al., PLOS ONE bench press retest",
+      "url": "https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0268074.s002",
+      "terms": "CC BY 4.0",
+      "digest_scope": "Original XLSX workbook",
+      "sha256": "53bcc3e2a0401db8d5f4363ac96031dcf4f558397408ed0a0f8fc5dd0b169596",
+      "attribution": "https://doi.org/10.1371/journal.pone.0268074.s002"
+    },
+    "wiedenmann": {
+      "credit": "Wiedenmann et al., six supervised sessions",
+      "url": "https://zenodo.org/api/records/18506148/files/data_RIR-older-adults.xlsx/content",
+      "terms": "CC BY 4.0",
+      "digest_scope": "Original XLSX workbook",
+      "sha256": "ad993aba885b86aea671746b748a43d0e4586de8f03c53d3494b6e39868391d9",
+      "attribution": "https://doi.org/10.5281/zenodo.18506148"
     }
   },
   "replays": {
@@ -251,7 +267,42 @@
         "pmdata.modes.as_recorded.future_ols.windows": 27,
         "diary.modes.as_recorded.future_ols.windows": 9
       },
-      "report_sha256": "fc716e1c9cc1b27ab0efc7cf80998d4f4b10f86d4649f8ebdd7516a684972601"
+      "report_sha256": "ed773d1fb7a1326a94ff371c1586f46c70d3d7dc6a0ddfb131ac75c6c5525474"
+    },
+    "transfer/strength/study.py": {
+      "inputs": [
+        "mitter",
+        "wiedenmann"
+      ],
+      "unit": "Participant and lift, with subsequent direct maxima held out",
+      "comparison": "Predict retest and visit-to-visit change against prior measured baselines.",
+      "protocol": "transfer/strength/README.md",
+      "report": "transfer/strength/results.json",
+      "counts": {
+        "mitter.visit_3_maximum_kg.people": 24,
+        "wiedenmann.flow.completed": 26,
+        "wiedenmann.change_pp_of_initial_per_visit.leg press.failure.people": 18
+      },
+      "report_sha256": "64e389a4dc3e8dc8fa485fe2ece6f12ea99044ab8af3e5b9167e7fcf5dd05f53"
+    },
+    "transfer/consensus/guided.py": {
+      "inputs": [
+        "krone",
+        "pmdata",
+        "diet-2018"
+      ],
+      "unit": "Pairs of repeated seeds and participant-weighted slopes",
+      "comparison": "Compare two proposals at fixed budgets, then compare later observed slopes on the same histories.",
+      "protocol": "transfer/consensus/GUIDED.md",
+      "report": "transfer/consensus/guided.json",
+      "counts": {
+        "repeatability.4000.guided.seed_pairs": 405,
+        "repeatability.16000.guided.runs": 90,
+        "observed.pmdata.future_ols.windows": 27,
+        "observed.s1.future_ols.windows": 32,
+        "observed.diary.future_ols.windows": 9
+      },
+      "report_sha256": "255d7095d60c3d80d0abab93dd15c365e6f789a06855514a1c4ff65ea5605f46"
     }
   }
 }

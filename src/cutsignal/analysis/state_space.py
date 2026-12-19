@@ -8,7 +8,7 @@ uncertain. Subject-specific estimates require repeated weight and intake data.
 from __future__ import annotations
 
 from datetime import date, timedelta
-from typing import Annotated
+from typing import Annotated, Literal
 
 import numpy as np
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -22,6 +22,7 @@ class ParticleFilterConfig(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     particles: Annotated[int, Field(ge=500, le=100_000)] = 4_000
+    proposal: Literal["bootstrap", "guided"] = "bootstrap"
     initial_tdee_kcal: Annotated[float, Field(ge=800, le=8_000)] = 2_200
     initial_tdee_sd: Annotated[float, Field(gt=0, le=2_000)] = 450
     tdee_random_walk_sd: Annotated[float, Field(gt=0, le=200)] = 18
@@ -95,6 +96,48 @@ def _student_t_logpdf(residual: np.ndarray, scale: float, degrees: float) -> np.
     constant = gammaln((degrees + 1.0) / 2.0) - gammaln(degrees / 2.0) - 0.5 * np.log(degrees * np.pi) - np.log(scale)
     result = constant - ((degrees + 1.0) / 2.0) * np.log1p((z**2) / degrees)
     return np.asarray(result, dtype=float)
+
+
+def _guided_update(
+    trend_draw: np.ndarray,
+    fluid_draw: np.ndarray,
+    predicted_mean: np.ndarray,
+    observation: float,
+    trend_sd: float,
+    cfg: ParticleFilterConfig,
+    rng: np.random.Generator,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Condition today's innovations on a Student-t observation with an auxiliary precision.
+
+    The incoming states already contain independent innovations. The proposal
+    for the precision mixes its prior with two residual-adapted Gammas. Integrate
+    both Gaussian innovations in the predictive likelihood, then restore the
+    original precision density using the full mixture denominator.
+    """
+    vt, vf, vm = trend_sd**2, cfg.fluid_process_sd_kg**2, cfg.measurement_sd_kg**2
+    a = cfg.measurement_student_df / 2
+    residual = observation - predicted_mean
+    # One component allows for process variation, another gives the exact
+    # conditional precision in the zero-process limit. The latter keeps
+    # isolated far-tail readings from putting all mass on a few draws.
+    broad = a + 0.5 * residual**2 / (vt + vf + vm)
+    tail = a + 0.5 * residual**2 / vm
+    n = len(predicted_mean)
+    component = rng.integers(3, size=n)
+    shapes = np.where(component == 0, a, a + 0.5)
+    rates = np.where(component == 0, a, np.where(component == 1, broad, tail))
+    precision = rng.gamma(shapes, 1 / rates)
+    common = gammaln(a) - gammaln(a + 0.5) - a * np.log(a) + 0.5 * np.log(precision)
+    log_broad = common + (a + 0.5) * np.log(broad) - (broad - a) * precision
+    log_tail = common + (a + 0.5) * np.log(tail) - (tail - a) * precision
+    variance = vm / precision
+    total = vt + vf + variance
+    log_predictive = -0.5 * (np.log(2 * np.pi * total) + residual**2 / total)
+    log_weight = log_predictive + np.log(3.0) - np.logaddexp(0, np.logaddexp(log_broad, log_tail))
+    noise = rng.standard_normal(n) * np.sqrt(variance)
+    # The same residual moves both coordinates. Their conditional covariance is negative.
+    shift = (observation - trend_draw - fluid_draw - noise) / total
+    return trend_draw + vt * shift, fluid_draw + vf * shift, np.asarray(log_weight, dtype=float)
 
 
 def _weighted_quantile(values: np.ndarray, weights: np.ndarray) -> tuple[float, float, float]:
@@ -185,28 +228,40 @@ def run_particle_filter_diagnostics(
     ancestors = np.arange(n)
 
     for day_index, observation in enumerate(calendar):
+        predicted_mean = None
+        trend_sd = cfg.missing_intake_process_sd_kg
         if day_index > 0:
             tdee = np.clip(
                 tdee + rng.normal(0.0, cfg.tdee_random_walk_sd, n),
                 cfg.tdee_floor_kcal,
                 cfg.tdee_ceiling_kcal,
             )
-            fluid = cfg.fluid_ar * fluid + rng.normal(0.0, cfg.fluid_process_sd_kg, n)
+            fluid_mean = cfg.fluid_ar * fluid
+            fluid = fluid_mean + rng.normal(0.0, cfg.fluid_process_sd_kg, n)
             if observation.energy_intake_kcal is not None:
                 intake = observation.energy_intake_kcal * cfg.intake_multiplier
                 trend += (intake - tdee) / energy_density
-                trend += rng.normal(0.0, cfg.trend_process_sd_kg, n)
-            else:
-                trend += rng.normal(0.0, cfg.missing_intake_process_sd_kg, n)
+                trend_sd = cfg.trend_process_sd_kg
+            if cfg.proposal == "guided" and observation.date > weights_present[0].date:
+                predicted_mean = trend + fluid_mean
+            trend += rng.normal(0.0, trend_sd, n)
 
         # Prior to this day's scale measurement; the initial weight seeded the particles.
         prior_weight = None
         if observation.weight_kg is not None and observation.date > weights_present[0].date:
             _, prior_weight, _ = _weighted_quantile(trend + fluid, particle_weights)
         flags = set(observation.quality_flags)
+        if observation.date < weights_present[0].date:
+            flags.add("retrospective_initialization")
         if observation.weight_kg is not None:
-            residual = observation.weight_kg - (trend + fluid)
-            log_likelihood = _student_t_logpdf(residual, cfg.measurement_sd_kg, cfg.measurement_student_df)
+            if predicted_mean is None:
+                residual = observation.weight_kg - (trend + fluid)
+                log_likelihood = _student_t_logpdf(residual, cfg.measurement_sd_kg, cfg.measurement_student_df)
+            else:
+                trend, fluid, log_likelihood = _guided_update(
+                    trend, fluid, predicted_mean, observation.weight_kg, trend_sd, cfg, rng
+                )
+                flags.add("guided_proposal")
             log_likelihood -= np.max(log_likelihood)
             particle_weights *= np.exp(log_likelihood)
             total = float(np.sum(particle_weights))

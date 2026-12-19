@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeatability and forecasts · CutSignal</title>
+<meta name="description" content="Change the particle budget, inspect disagreement across ten runs and compare the next two weeks against a flat trend on three public datasets.">
+<link rel="stylesheet" href="basket.css">
+<link rel="stylesheet" href="sampling.css">
+<script defer src="sampling.js"></script>
+</head>
+<body>
+<a class="skip" href="#study">Skip to results</a>
+<header><a href="./">CutSignal</a><a href="transfer.html#trend">All weight studies ↗</a></header>
+<main>
+<section class="hero">
+<div><p class="label">Model comparison &nbsp; / &nbsp; 01</p>
+<h1>Do steadier runs give better forecasts?</h1></div>
+<p>Using today’s reading to guide the simulation reduced disagreements across runs. A flat trend still gave the smallest average error on all three datasets.</p>
+</section>
+<p id="notice" role="status">Loading the paired results…</p>
+<noscript><p>Read the <a href="https://github.com/limingrui679-design/cutsignal/blob/main/transfer/consensus/GUIDED.md">full comparison</a> without JavaScript.</p></noscript>
+<section id="study" hidden aria-labelledby="repeat">
+<div class="heading">
+<h2 id="repeat">Same diary, different runs</h2>
+<label>Particles per run<select id="budget"><option value="4000">4,000 · default size</option><option value="16000">16,000 · larger sample</option></select></label>
+</div>
+<p>At each of nine dates, ten runs gave 45 pairs to compare. What changed when the simulation used the day’s reading to draw more plausible states? Both versions apply the same decision rules.</p>
+<div class="frame">
+<div class="numbers" aria-live="polite">
+<p class="label">Disagreements</p><p><strong id="delta"></strong></p>
+<p id="cutoffs"></p>
+</div>
+<div class="plot">
+<div id="pairplot" class="bars"></div>
+<p>Share of the 405 pairs with different decisions. Pairs reuse runs and dates from one person.</p>
+</div></div>
+<table>
+<caption>What the decisions contain</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">Original</th><th scope="col">Guided</th></tr></thead>
+<tbody id="labels"></tbody>
+</table>
+<p id="mix"></p>
+</section>
+<section id="future" hidden aria-labelledby="forecast">
+<p class="label">02 &nbsp; / &nbsp; Future observations</p>
+<h2 id="forecast">What happened in the next 14 days?</h2>
+<div class="pair">
+<label>Data source<select id="source"><option value="pmdata">PMData</option><option value="s1">Krone S1</option><option value="diary">Single diary</option></select></label>
+<label>How to measure the later slope<select id="target"><option value="future_ols">Least squares</option><option value="future_theil_sen">Median of pairwise slopes</option></select></label>
+</div>
+<p>Both particle filters use the original 4,000 particles and a fixed seed for this test. Each person has equal weight. Smaller errors are better.</p>
+<div class="forecast-grid">
+<figure><figcaption>Mean absolute error · kg per week</figcaption><div id="mae" class="bars"></div></figure>
+<div class="comparison" aria-live="polite"><p class="label" id="count"></p><p id="gain"></p><p id="interval"></p></div>
+</div>
+<details><summary>How to read the difference</summary>
+<p>The gain is the original error minus the guided error. Positive values favor guidance. The interval resamples people with their paired observations intact 10,000 times. A single diary cannot support this interval.</p>
+<p>Each forecast uses a 21-day history. A later window needs nine readings, including four per week, all logged by the next day. The later slope describes observed scale weight. It cannot establish the underlying physiological trend.</p>
+</details>
+<details><summary>What if the underlying trend is known?</summary><p id="truth"></p></details>
+</section>
+</main>
+<footer>
+<nav aria-label="Evidence">
+<a href="guided.json" download="cutsignal-guided.json">Download results ↓</a>
+<a href="https://github.com/limingrui679-design/cutsignal/blob/main/transfer/consensus/GUIDED.md">Method and tests ↗</a>
+<a href="https://github.com/limingrui679-design/cutsignal/blob/main/transfer/plateau/README.md">Data sources ↗</a>
+</nav>
+</footer>
+</body>
+</html>

@@ -10,6 +10,8 @@ panels returned a label under this rule. Agreement on retained windows is undefi
 
 [Particle-count comparison](PARTICLE_COUNTS.md) · With the inputs fixed, raising the particle count from 4,000 to 16,000 reduced pairwise action disagreements from 183 to 130 of 405. Only two of nine dates gave the same action with every seed at the largest count.
 
+[Guided sampler](GUIDED.md) · At 16,000 particles, conditioning the simulated update on the observation reduced disagreements from 130 to 62 across the same 405 pairs. Data requests rose from 58 to 76 of 90 runs.
+
 ## Same data, ten seeds
 
 Keep the original CutSignal settings, thresholds, five sensitivity scenarios,

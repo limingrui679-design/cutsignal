@@ -80,6 +80,17 @@ jobs:
           python -B -m transfer.consensus.committee --check
           python -B -m unittest transfer.consensus.test_particle_counts
           python -B -m transfer.consensus.particle_counts --check --workers 2
+      - name: Check guided updates on the same dates, seeds and observed outcomes
+        if: matrix.python-version == '3.12'
+        run: |
+          python -B -m transfer.consensus.guided --check --workers 2
+          cmp transfer/consensus/guided.json showcase/guided.json
+      - name: Hold out measured strength tests in two controlled studies
+        if: matrix.python-version == '3.12'
+        run: |
+          python -B -m unittest transfer.strength.test_study
+          python -B -m transfer.strength.study --check
+          cmp transfer/strength/results.json showcase/strength.json
       - name: Recompute Canadian price transfers and native solver agreement offline
         if: matrix.python-version == '3.12'
         run: |

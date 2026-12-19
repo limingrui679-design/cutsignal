@@ -16,6 +16,10 @@ On an independent dataset, an adaptive blend lowered person-weighted absolute er
 
 Across six years of one independent diary, the adaptive blend cuts mean absolute error from 0.401 to 0.381 kg. The gain appears in every year and narrows to 0.003 kg in 2025. [Methods and results](transfer/README.md)
 
+## How much do earlier sets tell us about the next strength test?
+
+In [two controlled studies](transfer/strength/README.md) we withheld later exercise sessions and compared estimates with directly measured one-repetition maxima. For 24 lifters, the first measured bench press alone predicted the next test with 2.29 kg mean absolute error, against 2.47 kg for the set-based estimate. In the longer study, 26 of 26 people qualified for a bench trend but only 18 qualified for leg press. [Results and comparisons](https://limingrui679-design.github.io/cutsignal/transfer.html#strength)
+
 ## Does the cheapest basket stay affordable?
 
 [Compare ten Canadian provinces](https://limingrui679-design.github.io/cutsignal/basket.html) · [Exact search and source files](transfer/basket/README.md)
@@ -25,6 +29,8 @@ Across 220 later province-months, the basic selection matched the cheapest feasi
 ## Can a recent trend predict the following fortnight?
 
 Holding weight constant had lower person-weighted error than extrapolating the estimated trend in all three [recorded-data comparisons](transfer/plateau/README.md). With intake missing, all 94 eligible histories triggered a request for more data. On nine windows with intake, two five-seed panels had no jointly retained action under a [unanimity rule](transfer/consensus/README.md). The model's latent plateau probability remains uncalibrated on these diaries.
+
+[Compare the original and guided samplers](https://limingrui679-design.github.io/cutsignal/sampling.html) on the same inputs. At 4,000 particles, decision disagreements fell from **183 to 92 of 405 pairs**, while requests for more data rose from 37 to 62 of 90 runs. The flat trend still led on all three datasets. [Derivation and numerical checks](transfer/consensus/GUIDED.md)
 
 ## When the same person uses two scales
 

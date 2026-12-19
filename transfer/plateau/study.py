@@ -126,14 +126,15 @@ class Signal(NamedTuple):
     stable: bool
 
 
-def signal(rows, seed=None):
+def signal(rows, seed=None, *, proposal="bootstrap"):
     # A common support rule for estimating both rates. The decision gate runs separately.
     if sum(r.weight_kg is not None for r in rows[-15:]) < 3:
         return None
-    if seed is None:
+    if seed is None and proposal == "bootstrap":
         result = analyze_cut(rows)
     else:
-        variant = CONFIG.filter.model_copy(update={"random_seed": seed})
+        actual_seed = CONFIG.filter.random_seed if seed is None else seed
+        variant = CONFIG.filter.model_copy(update={"random_seed": actual_seed, "proposal": proposal})
         result = analyze_cut(rows, CONFIG.model_copy(update={"filter": variant}))
     require(result.days == 21 and result.end_date == rows[-1].date, "Analysis window mismatch")
     if not result.intake_completeness:

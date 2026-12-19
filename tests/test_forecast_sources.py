@@ -10,7 +10,15 @@ from scripts.verify_forecast_sources import REGISTRY, load, validate
 
 
 def test_forecast_sources_and_reports():
-    assert validate(load(REGISTRY)) == {"inputs": 12, "replays": 10, "offline": True}
+    assert validate(load(REGISTRY)) == {"inputs": 14, "replays": 12, "offline": True}
+
+
+def test_swapped_strength_digest():
+    registry = load(REGISTRY)
+    a, b = (registry["sources"][k] for k in ("mitter", "wiedenmann"))
+    a["sha256"], b["sha256"] = b["sha256"], a["sha256"]
+    with pytest.raises(ValueError, match="Strength source differs"):
+        validate(registry)
 
 
 @pytest.mark.parametrize(
@@ -88,4 +96,4 @@ def test_duplicate_source_keys_rejected(tmp_path):
 def test_crlf_checkout_keeps_aggregate_digests(monkeypatch):
     original = Path.read_bytes
     monkeypatch.setattr(Path, "read_bytes", lambda path: original(path).replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
-    assert validate(load(REGISTRY))["replays"] == 10
+    assert validate(load(REGISTRY))["replays"] == 12
