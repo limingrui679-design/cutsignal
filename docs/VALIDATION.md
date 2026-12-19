@@ -76,3 +76,7 @@ threshold and its nominal model interval contains the fixed truth in 10 of 12 sc
 The OLS comparator misses all four plateaus and contains truth in 8 of 12 scenarios (66.7%). Those
 failures remain in the JSON. They are evidence for abstention and further calibration work, not a
 reason to tune the generator or threshold after observing this grid.
+
+### Independent input checks
+
+[Category price transfer](../transfer/basket/README.md) isolates held-out geography and later dates, then changes the nutrient edition. The scenario removing a food is a stress test. [Subsequent weight slopes](../transfer/plateau/README.md) are observable proxies for a different time period. [Multiple seeds](../transfer/consensus/README.md) quantify reproducibility separately from predictive error. A withheld action never counts as a correct decision.

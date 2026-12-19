@@ -69,8 +69,8 @@ Download both original zip archives from [Zenodo record 53894](https://zenodo.or
 
 ## Public forecast evidence
 
-The [forecast registry](../data/registry/forecast_sources.json) links 11 public inputs to
-nine analyses. Its input count includes two Fitabase periods and two separate chart
+The [forecast registry](../data/registry/forecast_sources.json) links 12 public inputs to
+ten analyses. Its input count includes two Fitabase periods and two separate chart
 payloads. Several studies reuse observations. Treat people, profiles, days and forecast
 targets as distinct units.
 
@@ -92,8 +92,13 @@ so unrelated changes to the surrounding page do not change the input.
 | Two household scale exports and a paired comparison | [Natural gaps](../transfer/NATURAL.md) · [Paired mornings](../transfer/PAIRED_SCALES.md) | One paired comparison supplies summary statistics. Its separate daily series comes from one scale. |
 | Competition profiles | [Fifth-meet forecast](../transfer/COMPETITION.md) | A profile contributes one target. The task measures body weight at a meet, not exercise performance. |
 | Logs and outpatient measurements | [PMData](../transfer/PMDATA.md) · [MIMIC-IV demo](../transfer/SPARSE.md) | Diary submission times and shifted chart dates support different timing assumptions. |
+| Evidence gate and trend carry-forward | [Original model and two-week follow-up](../transfer/plateau/README.md) | Weight and intake logs allow a gate audit. Future scale slopes cannot establish calibration of the past latent trend. |
 
 Keep original exports outside the repository. If an upstream source changes, inspect its
 terms, input bytes and affected comparisons before revising any digest. The
 [August audit follow-up](RELEASE_EVIDENCE.md) separates release checks from the scope
 of these forecasting experiments.
+
+### Price and composition transfer
+
+The [Canadian basket](../transfer/basket/README.md) uses 5,520 monthly price cells, two editions of the Canadian Nutrient File and a public code crosswalk. Rebuild the licensed subset with the documented source command. The [plateau replay](../transfer/plateau/README.md) and [repeatability check](../transfer/consensus/README.md) publish only aggregates from public diaries.

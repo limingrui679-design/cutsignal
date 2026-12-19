@@ -1,0 +1,628 @@
+{
+  "target": "Future observed scale slope, kg/week. No latent plateau outcomes.",
+  "inputs": {
+    "s1": "bab8ba05988432190a1a04fddf8d040f0cfaa962c2ef5f996561416cf1ab6b7e",
+    "pmdata": "9ea7d79a6134333ced2de684ff7c25245222eb0e68e0d314faf740ead2132d6f",
+    "diet_csv": "5487b8e84b0ebdbf477f65d5b025cab0e0e60c8a2cbc05389d48c2697427594c"
+  },
+  "design": {
+    "cut_config": {
+      "filter": {
+        "particles": 4000,
+        "initial_tdee_kcal": 2200,
+        "initial_tdee_sd": 450,
+        "tdee_random_walk_sd": 18,
+        "trend_process_sd_kg": 0.025,
+        "missing_intake_process_sd_kg": 0.09,
+        "fluid_ar": 0.72,
+        "fluid_process_sd_kg": 0.32,
+        "measurement_sd_kg": 0.13,
+        "measurement_student_df": 4.0,
+        "energy_density_mean": 7700,
+        "energy_density_sd": 850,
+        "resample_ess_fraction": 0.5,
+        "tdee_floor_kcal": 800,
+        "tdee_ceiling_kcal": 6000,
+        "intake_multiplier": 1.0,
+        "random_seed": 20260820
+      },
+      "trend_window_days": 14,
+      "plateau_band_kg_per_week": 0.1,
+      "plateau_probability_threshold": 0.75,
+      "minimum_analysis_days": 14,
+      "minimum_decision_days": 21,
+      "minimum_weight_completeness": 0.6,
+      "minimum_intake_completeness": 0.75,
+      "maximum_tdee_interval_width": 650
+    },
+    "history_days": 21,
+    "future_days": 14,
+    "bootstrap_people": 10000,
+    "seed": 20261219
+  },
+  "s1": {
+    "people": 12,
+    "scheduled": 36,
+    "modes": {
+      "as_recorded": {
+        "eligible": 36,
+        "below_three_recent_weights": 0,
+        "missing_followup": 4,
+        "gate": {
+          "zero_intake_coverage": 36,
+          "intake_pass": 0,
+          "weight_pass": 33,
+          "tdee_width_pass": 0,
+          "scenario_stable": 36,
+          "above_or_at_posterior_threshold": 0,
+          "above_threshold_by_action": {},
+          "actions": {
+            "collect_more_data": 36
+          }
+        },
+        "future_ols": {
+          "people": 11,
+          "windows": 32,
+          "mae_kg_week": {
+            "zero": 0.462358,
+            "prior_ols": 0.586274,
+            "particle": 0.469459
+          },
+          "comparator_minus_particle": {
+            "zero": {
+              "gain": -0.0071,
+              "interval": [
+                -0.056965,
+                0.0419
+              ],
+              "people_improved": 4,
+              "people_worse": 7
+            },
+            "prior_ols": {
+              "gain": 0.116815,
+              "interval": [
+                -0.040192,
+                0.321489
+              ],
+              "people_improved": 7,
+              "people_worse": 4
+            }
+          },
+          "within_person_order": {
+            "people": 11,
+            "fraction": 0.454545,
+            "interval": [
+              0.272727,
+              0.636364
+            ]
+          }
+        },
+        "future_theil_sen": {
+          "people": 11,
+          "windows": 32,
+          "mae_kg_week": {
+            "zero": 0.417684,
+            "prior_ols": 0.541234,
+            "particle": 0.42725
+          },
+          "comparator_minus_particle": {
+            "zero": {
+              "gain": -0.009566,
+              "interval": [
+                -0.057579,
+                0.038092
+              ],
+              "people_improved": 4,
+              "people_worse": 7
+            },
+            "prior_ols": {
+              "gain": 0.113984,
+              "interval": [
+                -0.044971,
+                0.319127
+              ],
+              "people_improved": 8,
+              "people_worse": 3
+            }
+          },
+          "within_person_order": {
+            "people": 11,
+            "fraction": 0.363636,
+            "interval": [
+              0.181818,
+              0.545455
+            ]
+          }
+        }
+      }
+    }
+  },
+  "diary": {
+    "people": 1,
+    "scheduled": 9,
+    "modes": {
+      "as_recorded": {
+        "eligible": 9,
+        "below_three_recent_weights": 0,
+        "missing_followup": 0,
+        "gate": {
+          "zero_intake_coverage": 0,
+          "intake_pass": 9,
+          "weight_pass": 9,
+          "tdee_width_pass": 4,
+          "scenario_stable": 6,
+          "above_or_at_posterior_threshold": 0,
+          "above_threshold_by_action": {},
+          "actions": {
+            "collect_more_data": 5,
+            "continue": 1,
+            "continue_observing": 3
+          }
+        },
+        "future_ols": {
+          "people": 1,
+          "windows": 9,
+          "mae_kg_week": {
+            "zero": 0.514653,
+            "prior_ols": 0.583503,
+            "particle": 0.646893
+          },
+          "comparator_minus_particle": {
+            "zero": {
+              "gain": -0.13224,
+              "interval": null,
+              "people_improved": 0,
+              "people_worse": 1
+            },
+            "prior_ols": {
+              "gain": -0.06339,
+              "interval": null,
+              "people_improved": 0,
+              "people_worse": 1
+            }
+          },
+          "within_person_order": {
+            "people": 1,
+            "fraction": 0.541667,
+            "interval": null
+          }
+        },
+        "future_theil_sen": {
+          "people": 1,
+          "windows": 9,
+          "mae_kg_week": {
+            "zero": 0.525761,
+            "prior_ols": 0.636541,
+            "particle": 0.658001
+          },
+          "comparator_minus_particle": {
+            "zero": {
+              "gain": -0.13224,
+              "interval": null,
+              "people_improved": 0,
+              "people_worse": 1
+            },
+            "prior_ols": {
+              "gain": -0.02146,
+              "interval": null,
+              "people_improved": 0,
+              "people_worse": 1
+            }
+          },
+          "within_person_order": {
+            "people": 1,
+            "fraction": 0.486111,
+            "interval": null
+          }
+        },
+        "seed_check": [
+          {
+            "seed": 20260821,
+            "action_changed": 4,
+            "threshold_changed": 0,
+            "review": 0
+          },
+          {
+            "seed": 20260822,
+            "action_changed": 5,
+            "threshold_changed": 0,
+            "review": 0
+          }
+        ]
+      },
+      "lag_one": {
+        "eligible": 9,
+        "below_three_recent_weights": 0,
+        "missing_followup": 0,
+        "gate": {
+          "zero_intake_coverage": 0,
+          "intake_pass": 9,
+          "weight_pass": 9,
+          "tdee_width_pass": 5,
+          "scenario_stable": 5,
+          "above_or_at_posterior_threshold": 1,
+          "above_threshold_by_action": {
+            "continue_observing": 1
+          },
+          "actions": {
+            "collect_more_data": 4,
+            "continue": 1,
+            "continue_observing": 4
+          }
+        },
+        "future_ols": {
+          "people": 1,
+          "windows": 9,
+          "mae_kg_week": {
+            "zero": 0.514653,
+            "prior_ols": 0.583503,
+            "particle": 0.723722
+          },
+          "comparator_minus_particle": {
+            "zero": {
+              "gain": -0.209069,
+              "interval": null,
+              "people_improved": 0,
+              "people_worse": 1
+            },
+            "prior_ols": {
+              "gain": -0.140219,
+              "interval": null,
+              "people_improved": 0,
+              "people_worse": 1
+            }
+          },
+          "within_person_order": {
+            "people": 1,
+            "fraction": 0.416667,
+            "interval": null
+          }
+        },
+        "future_theil_sen": {
+          "people": 1,
+          "windows": 9,
+          "mae_kg_week": {
+            "zero": 0.525761,
+            "prior_ols": 0.636541,
+            "particle": 0.744846
+          },
+          "comparator_minus_particle": {
+            "zero": {
+              "gain": -0.219084,
+              "interval": null,
+              "people_improved": 0,
+              "people_worse": 1
+            },
+            "prior_ols": {
+              "gain": -0.108305,
+              "interval": null,
+              "people_improved": 0,
+              "people_worse": 1
+            }
+          },
+          "within_person_order": {
+            "people": 1,
+            "fraction": 0.361111,
+            "interval": null
+          }
+        },
+        "seed_check": [
+          {
+            "seed": 20260821,
+            "action_changed": 3,
+            "threshold_changed": 1,
+            "review": 0
+          },
+          {
+            "seed": 20260822,
+            "action_changed": 4,
+            "threshold_changed": 0,
+            "review": 0
+          }
+        ],
+        "paired_vs_recorded": {
+          "common": 9,
+          "action_changed": 1,
+          "people_scored": 1,
+          "windows_scored": 9,
+          "alternative_minus_recorded_mae": 0.076829,
+          "interval": null
+        }
+      },
+      "no_intake": {
+        "eligible": 9,
+        "below_three_recent_weights": 0,
+        "missing_followup": 0,
+        "gate": {
+          "zero_intake_coverage": 9,
+          "intake_pass": 0,
+          "weight_pass": 9,
+          "tdee_width_pass": 0,
+          "scenario_stable": 9,
+          "above_or_at_posterior_threshold": 0,
+          "above_threshold_by_action": {},
+          "actions": {
+            "collect_more_data": 9
+          }
+        },
+        "future_ols": {
+          "people": 1,
+          "windows": 9,
+          "mae_kg_week": {
+            "zero": 0.514653,
+            "prior_ols": 0.583503,
+            "particle": 0.490056
+          },
+          "comparator_minus_particle": {
+            "zero": {
+              "gain": 0.024597,
+              "interval": null,
+              "people_improved": 1,
+              "people_worse": 0
+            },
+            "prior_ols": {
+              "gain": 0.093447,
+              "interval": null,
+              "people_improved": 1,
+              "people_worse": 0
+            }
+          },
+          "within_person_order": {
+            "people": 1,
+            "fraction": 0.5,
+            "interval": null
+          }
+        },
+        "future_theil_sen": {
+          "people": 1,
+          "windows": 9,
+          "mae_kg_week": {
+            "zero": 0.525761,
+            "prior_ols": 0.636541,
+            "particle": 0.501164
+          },
+          "comparator_minus_particle": {
+            "zero": {
+              "gain": 0.024597,
+              "interval": null,
+              "people_improved": 1,
+              "people_worse": 0
+            },
+            "prior_ols": {
+              "gain": 0.135377,
+              "interval": null,
+              "people_improved": 1,
+              "people_worse": 0
+            }
+          },
+          "within_person_order": {
+            "people": 1,
+            "fraction": 0.555556,
+            "interval": null
+          }
+        },
+        "seed_check": [
+          {
+            "seed": 20260821,
+            "action_changed": 0,
+            "threshold_changed": 0,
+            "review": 0
+          },
+          {
+            "seed": 20260822,
+            "action_changed": 0,
+            "threshold_changed": 0,
+            "review": 0
+          }
+        ],
+        "paired_vs_recorded": {
+          "common": 9,
+          "action_changed": 4,
+          "people_scored": 1,
+          "windows_scored": 9,
+          "alternative_minus_recorded_mae": -0.156837,
+          "interval": null
+        }
+      }
+    }
+  },
+  "pmdata": {
+    "people": 15,
+    "scheduled": 60,
+    "modes": {
+      "as_recorded": {
+        "eligible": 58,
+        "below_three_recent_weights": 2,
+        "missing_followup": 31,
+        "gate": {
+          "zero_intake_coverage": 58,
+          "intake_pass": 0,
+          "weight_pass": 29,
+          "tdee_width_pass": 0,
+          "scenario_stable": 58,
+          "above_or_at_posterior_threshold": 0,
+          "above_threshold_by_action": {},
+          "actions": {
+            "collect_more_data": 58
+          }
+        },
+        "future_ols": {
+          "people": 11,
+          "windows": 27,
+          "mae_kg_week": {
+            "zero": 0.318413,
+            "prior_ols": 0.550046,
+            "particle": 0.358821
+          },
+          "comparator_minus_particle": {
+            "zero": {
+              "gain": -0.040408,
+              "interval": [
+                -0.090865,
+                0.003596
+              ],
+              "people_improved": 3,
+              "people_worse": 8
+            },
+            "prior_ols": {
+              "gain": 0.191225,
+              "interval": [
+                0.087846,
+                0.301279
+              ],
+              "people_improved": 9,
+              "people_worse": 2
+            }
+          },
+          "within_person_order": {
+            "people": 6,
+            "fraction": 0.5,
+            "interval": [
+              0.25,
+              0.777778
+            ]
+          }
+        },
+        "future_theil_sen": {
+          "people": 11,
+          "windows": 27,
+          "mae_kg_week": {
+            "zero": 0.250857,
+            "prior_ols": 0.570482,
+            "particle": 0.323913
+          },
+          "comparator_minus_particle": {
+            "zero": {
+              "gain": -0.073056,
+              "interval": [
+                -0.11366,
+                -0.041682
+              ],
+              "people_improved": 0,
+              "people_worse": 11
+            },
+            "prior_ols": {
+              "gain": 0.24657,
+              "interval": [
+                0.114074,
+                0.393529
+              ],
+              "people_improved": 9,
+              "people_worse": 2
+            }
+          },
+          "within_person_order": {
+            "people": 3,
+            "fraction": 0.444444,
+            "interval": [
+              0.0,
+              0.833333
+            ]
+          }
+        }
+      },
+      "same_day_reports": {
+        "eligible": 31,
+        "below_three_recent_weights": 29,
+        "missing_followup": 9,
+        "gate": {
+          "zero_intake_coverage": 31,
+          "intake_pass": 0,
+          "weight_pass": 16,
+          "tdee_width_pass": 0,
+          "scenario_stable": 31,
+          "above_or_at_posterior_threshold": 0,
+          "above_threshold_by_action": {},
+          "actions": {
+            "collect_more_data": 31
+          }
+        },
+        "future_ols": {
+          "people": 9,
+          "windows": 22,
+          "mae_kg_week": {
+            "zero": 0.219973,
+            "prior_ols": 0.490129,
+            "particle": 0.246539
+          },
+          "comparator_minus_particle": {
+            "zero": {
+              "gain": -0.026567,
+              "interval": [
+                -0.088052,
+                0.036495
+              ],
+              "people_improved": 2,
+              "people_worse": 7
+            },
+            "prior_ols": {
+              "gain": 0.24359,
+              "interval": [
+                0.085036,
+                0.428647
+              ],
+              "people_improved": 6,
+              "people_worse": 3
+            }
+          },
+          "within_person_order": {
+            "people": 5,
+            "fraction": 0.5,
+            "interval": [
+              0.2,
+              0.833333
+            ]
+          }
+        },
+        "future_theil_sen": {
+          "people": 9,
+          "windows": 22,
+          "mae_kg_week": {
+            "zero": 0.141352,
+            "prior_ols": 0.494985,
+            "particle": 0.21518
+          },
+          "comparator_minus_particle": {
+            "zero": {
+              "gain": -0.073828,
+              "interval": [
+                -0.119108,
+                -0.033548
+              ],
+              "people_improved": 0,
+              "people_worse": 9
+            },
+            "prior_ols": {
+              "gain": 0.279805,
+              "interval": [
+                0.094815,
+                0.500641
+              ],
+              "people_improved": 7,
+              "people_worse": 2
+            }
+          },
+          "within_person_order": {
+            "people": 2,
+            "fraction": 0.416667,
+            "interval": [
+              0.0,
+              0.833333
+            ]
+          }
+        },
+        "paired_vs_recorded": {
+          "common": 31,
+          "action_changed": 0,
+          "people_scored": 9,
+          "windows_scored": 22,
+          "alternative_minus_recorded_mae": -0.012024,
+          "interval": [
+            -0.03568,
+            0.005316
+          ]
+        }
+      }
+    }
+  }
+}

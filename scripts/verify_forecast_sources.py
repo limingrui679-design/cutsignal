@@ -62,7 +62,7 @@ def validate(registry, root=ROOT):
     require(registry["schema_version"] == 1, "Unknown registry version")
     sources = registry["sources"]
     replays = registry["replays"]
-    expected = {*FITABASE, "validation/replay.py"}
+    expected = {*FITABASE, "validation/replay.py", "transfer/plateau/study.py"}
     expected.update(
         p.relative_to(root).as_posix()
         for p in (root / "transfer").glob("*.py")
@@ -82,7 +82,17 @@ def validate(registry, root=ROOT):
             f"{key}: expected public HTTPS source",
         )
         require(SHA.fullmatch(source["sha256"]), f"{key}: malformed SHA-256")
-        if key not in {"pmdata", "mimic", "pair-summary", "daily-chart"}:
+        if key == "diet-2018":
+            study = ast.parse((root / "transfer/plateau/study.py").read_text(encoding="utf-8"))
+            urls = [
+                ast.literal_eval(node.value)
+                for node in study.body
+                if isinstance(node, ast.Assign)
+                and any(isinstance(t, ast.Name) and t.id == "KAGGLE" for t in node.targets)
+            ]
+            require(urls == [url], "Diet diary URL differs from reader")
+            require("python -B -m transfer.plateau.study --check" in workflow, "Missing trend replay")
+        elif key not in {"pmdata", "mimic", "pair-summary", "daily-chart"}:
             require(url in workflow, f"{key}: URL differs from CI download")
 
     for runner, replay in replays.items():
@@ -94,7 +104,7 @@ def validate(registry, root=ROOT):
         )
         require(replay["unit"].strip() and replay["comparison"].strip(), f"{runner}: missing design")
         name = FITABASE.get(runner, runner.removesuffix(".py") + ".json")
-        if runner in {"validation/replay.py", "transfer/replay.py"}:
+        if runner in {"validation/replay.py", "transfer/replay.py", "transfer/plateau/study.py"}:
             name = Path(runner).with_name("results.json").as_posix()
         require(replay["report"] == name, f"{runner}: unexpected output")
         output = root / name
@@ -106,8 +116,10 @@ def validate(registry, root=ROOT):
         declared = {sources[key]["sha256"] for key in replay["inputs"]}
         require(len(declared) == len(replay["inputs"]), f"{runner}: duplicate input")
         actual = pins(path)
-        if runner == "transfer/replay.py":
-            # This study reuses the Krone reader's digest and data for spacing sensitivity.
+        if runner == "transfer/plateau/study.py":
+            actual.update(pins(root / "transfer/pmdata.py"))
+        if runner in {"transfer/replay.py", "transfer/plateau/study.py"}:
+            # Both analyses reuse the original S1 file.
             actual.update(pins(root / "validation/replay.py"))
         require(actual == declared, f"{runner}: source digests differ from reader")
         if runner not in FITABASE:

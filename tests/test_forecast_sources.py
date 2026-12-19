@@ -10,7 +10,7 @@ from scripts.verify_forecast_sources import REGISTRY, load, validate
 
 
 def test_forecast_sources_and_reports():
-    assert validate(load(REGISTRY)) == {"inputs": 11, "replays": 9, "offline": True}
+    assert validate(load(REGISTRY)) == {"inputs": 12, "replays": 10, "offline": True}
 
 
 @pytest.mark.parametrize(
@@ -23,6 +23,7 @@ def test_forecast_sources_and_reports():
         ("wrong-count", "sample count differs"),
         ("missing-terms", "missing terms"),
         ("moved-source", "URL differs"),
+        ("diet-url", "Diet diary URL"),
         ("mirror", "PMData revision differs"),
         ("scale-swap", "Scale source labels"),
         ("report-drift", "aggregate file changed"),
@@ -47,6 +48,8 @@ def test_registration_drift(case, message):
         source["terms"] = ""
     elif case == "moved-source":
         registry["sources"]["ipf"]["url"] = "https://example.org/unpinned.csv"
+    elif case == "diet-url":
+        registry["sources"]["diet-2018"]["url"] = "https://example.org/unpinned.zip"
     elif case == "mirror":
         pmdata = registry["sources"]["pmdata"]
         pmdata["url"] = pmdata["url"].replace("huggingface.co", "example.org")
@@ -85,4 +88,4 @@ def test_duplicate_source_keys_rejected(tmp_path):
 def test_crlf_checkout_keeps_aggregate_digests(monkeypatch):
     original = Path.read_bytes
     monkeypatch.setattr(Path, "read_bytes", lambda path: original(path).replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
-    assert validate(load(REGISTRY))["replays"] == 9
+    assert validate(load(REGISTRY))["replays"] == 10

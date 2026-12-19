@@ -68,6 +68,24 @@ jobs:
       - name: Recompute the two published scale chart comparisons
         if: matrix.python-version == '3.12'
         run: python -m transfer.paired_scales --check
+      - name: Audit the original evidence gate and observed future slopes
+        if: matrix.python-version == '3.12'
+        run: |
+          python -B -m unittest transfer.plateau.test_study
+          python -B -m transfer.plateau.study --check
+      - name: Measure uncertainty across fixed seed panels on the same intake diary
+        if: matrix.python-version == '3.12'
+        run: |
+          python -B -m unittest transfer.consensus.test_committee
+          python -B -m transfer.consensus.committee --check
+          python -B -m unittest transfer.consensus.test_particle_counts
+          python -B -m transfer.consensus.particle_counts --check --workers 2
+      - name: Recompute Canadian price transfers and native solver agreement offline
+        if: matrix.python-version == '3.12'
+        run: |
+          python -B -m unittest transfer.basket.test_study
+          python -B -m transfer.basket.study --check
+          cmp transfer/basket/results.json showcase/basket.json
       - name: Require full engineering score
         run: python scripts/score_project.py
       - name: Upload machine evidence

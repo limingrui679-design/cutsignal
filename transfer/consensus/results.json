@@ -1,0 +1,475 @@
+{
+  "digest": "5487b8e84b0ebdbf477f65d5b025cab0e0e60c8a2cbc05389d48c2697427594c",
+  "parent_aggregate_sha256": "fc716e1c9cc1b27ab0efc7cf80998d4f4b10f86d4649f8ebdd7516a684972601",
+  "people": 1,
+  "windows": 9,
+  "seeds": [
+    20260820,
+    20260821,
+    20260822,
+    20260823,
+    20260824,
+    20260825,
+    20260826,
+    20260827,
+    20260828,
+    20260829
+  ],
+  "as_recorded": {
+    "ten_seed_unanimous_windows": 0,
+    "fixed_pairs": {
+      "single": {
+        "windows": 9,
+        "pairs_per_window": 1,
+        "panel_outputs": 18,
+        "outputs": {
+          "collect_more_data": 7,
+          "continue": 1,
+          "continue_observing": 10
+        },
+        "beyond_data_request": 11,
+        "abstentions": 0,
+        "abstention_reasons": {},
+        "overrode_data_request": 0,
+        "paired_comparisons": 9,
+        "different_outputs": 5,
+        "both_abstain": 0,
+        "both_return": 9,
+        "both_return_different": 5,
+        "both_beyond_data_request": 3,
+        "both_beyond_different": 0
+      },
+      "majority": {
+        "windows": 9,
+        "pairs_per_window": 1,
+        "panel_outputs": 18,
+        "outputs": {
+          "abstain": 1,
+          "collect_more_data": 7,
+          "continue_observing": 10
+        },
+        "beyond_data_request": 10,
+        "abstentions": 1,
+        "abstention_reasons": {
+          "no_majority": 1
+        },
+        "overrode_data_request": 8,
+        "paired_comparisons": 9,
+        "different_outputs": 4,
+        "both_abstain": 0,
+        "both_return": 8,
+        "both_return_different": 3,
+        "both_beyond_data_request": 3,
+        "both_beyond_different": 0
+      },
+      "guarded": {
+        "windows": 9,
+        "pairs_per_window": 1,
+        "panel_outputs": 18,
+        "outputs": {
+          "abstain": 16,
+          "collect_more_data": 1,
+          "continue_observing": 1
+        },
+        "beyond_data_request": 1,
+        "abstentions": 16,
+        "abstention_reasons": {
+          "action_split": 1,
+          "data_gate_split": 15
+        },
+        "overrode_data_request": 0,
+        "paired_comparisons": 9,
+        "different_outputs": 2,
+        "both_abstain": 7,
+        "both_return": 0,
+        "both_return_different": 0,
+        "both_beyond_data_request": 0,
+        "both_beyond_different": 0
+      }
+    },
+    "all_partitions": {
+      "single": {
+        "windows": 9,
+        "pairs_per_window": 45,
+        "panel_outputs": 810,
+        "outputs": {
+          "collect_more_data": 333,
+          "continue": 36,
+          "continue_observing": 441
+        },
+        "beyond_data_request": 477,
+        "abstentions": 0,
+        "abstention_reasons": {},
+        "overrode_data_request": 0,
+        "paired_comparisons": 405,
+        "different_outputs": 183,
+        "both_abstain": 0,
+        "both_return": 405,
+        "both_return_different": 183,
+        "both_beyond_data_request": 159,
+        "both_beyond_different": 24
+      },
+      "majority": {
+        "windows": 9,
+        "pairs_per_window": 126,
+        "panel_outputs": 2268,
+        "outputs": {
+          "abstain": 126,
+          "collect_more_data": 822,
+          "continue_observing": 1320
+        },
+        "beyond_data_request": 1320,
+        "abstentions": 126,
+        "abstention_reasons": {
+          "no_majority": 126
+        },
+        "overrode_data_request": 983,
+        "paired_comparisons": 1134,
+        "different_outputs": 486,
+        "both_abstain": 0,
+        "both_return": 1008,
+        "both_return_different": 360,
+        "both_beyond_data_request": 417,
+        "both_beyond_different": 0
+      },
+      "guarded": {
+        "windows": 9,
+        "pairs_per_window": 126,
+        "panel_outputs": 2268,
+        "outputs": {
+          "abstain": 1907,
+          "collect_more_data": 149,
+          "continue_observing": 212
+        },
+        "beyond_data_request": 212,
+        "abstentions": 1907,
+        "abstention_reasons": {
+          "action_split": 125,
+          "data_gate_split": 1782
+        },
+        "overrode_data_request": 0,
+        "paired_comparisons": 1134,
+        "different_outputs": 359,
+        "both_abstain": 775,
+        "both_return": 2,
+        "both_return_different": 2,
+        "both_beyond_data_request": 0,
+        "both_beyond_different": 0
+      }
+    },
+    "rate_kg_week": {
+      "single": {
+        "mean_abs_panel_difference": 0.129649,
+        "future_ols_mae": [
+          0.646893,
+          0.586688
+        ]
+      },
+      "median_of_five": {
+        "mean_abs_panel_difference": 0.031274,
+        "future_ols_mae": [
+          0.639122,
+          0.660683
+        ]
+      }
+    }
+  },
+  "lag_one": {
+    "ten_seed_unanimous_windows": 0,
+    "fixed_pairs": {
+      "single": {
+        "windows": 9,
+        "pairs_per_window": 1,
+        "panel_outputs": 18,
+        "outputs": {
+          "collect_more_data": 9,
+          "continue": 1,
+          "continue_observing": 8
+        },
+        "beyond_data_request": 9,
+        "abstentions": 0,
+        "abstention_reasons": {},
+        "overrode_data_request": 0,
+        "paired_comparisons": 9,
+        "different_outputs": 3,
+        "both_abstain": 0,
+        "both_return": 9,
+        "both_return_different": 3,
+        "both_beyond_data_request": 3,
+        "both_beyond_different": 0
+      },
+      "majority": {
+        "windows": 9,
+        "pairs_per_window": 1,
+        "panel_outputs": 18,
+        "outputs": {
+          "abstain": 1,
+          "collect_more_data": 8,
+          "continue_observing": 9
+        },
+        "beyond_data_request": 9,
+        "abstentions": 1,
+        "abstention_reasons": {
+          "no_majority": 1
+        },
+        "overrode_data_request": 6,
+        "paired_comparisons": 9,
+        "different_outputs": 2,
+        "both_abstain": 0,
+        "both_return": 8,
+        "both_return_different": 1,
+        "both_beyond_data_request": 4,
+        "both_beyond_different": 0
+      },
+      "guarded": {
+        "windows": 9,
+        "pairs_per_window": 1,
+        "panel_outputs": 18,
+        "outputs": {
+          "abstain": 15,
+          "collect_more_data": 2,
+          "continue_observing": 1
+        },
+        "beyond_data_request": 1,
+        "abstentions": 15,
+        "abstention_reasons": {
+          "action_split": 1,
+          "data_gate_split": 13,
+          "threshold_split": 1
+        },
+        "overrode_data_request": 0,
+        "paired_comparisons": 9,
+        "different_outputs": 3,
+        "both_abstain": 6,
+        "both_return": 0,
+        "both_return_different": 0,
+        "both_beyond_data_request": 0,
+        "both_beyond_different": 0
+      }
+    },
+    "all_partitions": {
+      "single": {
+        "windows": 9,
+        "pairs_per_window": 45,
+        "panel_outputs": 810,
+        "outputs": {
+          "collect_more_data": 387,
+          "continue": 27,
+          "continue_observing": 396
+        },
+        "beyond_data_request": 423,
+        "abstentions": 0,
+        "abstention_reasons": {},
+        "overrode_data_request": 0,
+        "paired_comparisons": 405,
+        "different_outputs": 162,
+        "both_abstain": 0,
+        "both_return": 405,
+        "both_return_different": 162,
+        "both_beyond_data_request": 136,
+        "both_beyond_different": 11
+      },
+      "majority": {
+        "windows": 9,
+        "pairs_per_window": 126,
+        "panel_outputs": 2268,
+        "outputs": {
+          "abstain": 87,
+          "collect_more_data": 1029,
+          "continue_observing": 1152
+        },
+        "beyond_data_request": 1152,
+        "abstentions": 87,
+        "abstention_reasons": {
+          "no_majority": 87
+        },
+        "overrode_data_request": 887,
+        "paired_comparisons": 1134,
+        "different_outputs": 174,
+        "both_abstain": 0,
+        "both_return": 1047,
+        "both_return_different": 87,
+        "both_beyond_data_request": 522,
+        "both_beyond_different": 0
+      },
+      "guarded": {
+        "windows": 9,
+        "pairs_per_window": 126,
+        "panel_outputs": 2268,
+        "outputs": {
+          "abstain": 1884,
+          "collect_more_data": 244,
+          "continue_observing": 140
+        },
+        "beyond_data_request": 140,
+        "abstentions": 1884,
+        "abstention_reasons": {
+          "action_split": 35,
+          "data_gate_split": 1759,
+          "threshold_split": 90
+        },
+        "overrode_data_request": 0,
+        "paired_comparisons": 1134,
+        "different_outputs": 384,
+        "both_abstain": 750,
+        "both_return": 0,
+        "both_return_different": 0,
+        "both_beyond_data_request": 0,
+        "both_beyond_different": 0
+      }
+    },
+    "rate_kg_week": {
+      "single": {
+        "mean_abs_panel_difference": 0.137427,
+        "future_ols_mae": [
+          0.723722,
+          0.719737
+        ]
+      },
+      "median_of_five": {
+        "mean_abs_panel_difference": 0.059092,
+        "future_ols_mae": [
+          0.690589,
+          0.695607
+        ]
+      }
+    }
+  },
+  "no_intake": {
+    "ten_seed_unanimous_windows": 9,
+    "fixed_pairs": {
+      "single": {
+        "windows": 9,
+        "pairs_per_window": 1,
+        "panel_outputs": 18,
+        "outputs": {
+          "collect_more_data": 18
+        },
+        "beyond_data_request": 0,
+        "abstentions": 0,
+        "abstention_reasons": {},
+        "overrode_data_request": 0,
+        "paired_comparisons": 9,
+        "different_outputs": 0,
+        "both_abstain": 0,
+        "both_return": 9,
+        "both_return_different": 0,
+        "both_beyond_data_request": 0,
+        "both_beyond_different": 0
+      },
+      "majority": {
+        "windows": 9,
+        "pairs_per_window": 1,
+        "panel_outputs": 18,
+        "outputs": {
+          "collect_more_data": 18
+        },
+        "beyond_data_request": 0,
+        "abstentions": 0,
+        "abstention_reasons": {},
+        "overrode_data_request": 0,
+        "paired_comparisons": 9,
+        "different_outputs": 0,
+        "both_abstain": 0,
+        "both_return": 9,
+        "both_return_different": 0,
+        "both_beyond_data_request": 0,
+        "both_beyond_different": 0
+      },
+      "guarded": {
+        "windows": 9,
+        "pairs_per_window": 1,
+        "panel_outputs": 18,
+        "outputs": {
+          "collect_more_data": 18
+        },
+        "beyond_data_request": 0,
+        "abstentions": 0,
+        "abstention_reasons": {},
+        "overrode_data_request": 0,
+        "paired_comparisons": 9,
+        "different_outputs": 0,
+        "both_abstain": 0,
+        "both_return": 9,
+        "both_return_different": 0,
+        "both_beyond_data_request": 0,
+        "both_beyond_different": 0
+      }
+    },
+    "all_partitions": {
+      "single": {
+        "windows": 9,
+        "pairs_per_window": 45,
+        "panel_outputs": 810,
+        "outputs": {
+          "collect_more_data": 810
+        },
+        "beyond_data_request": 0,
+        "abstentions": 0,
+        "abstention_reasons": {},
+        "overrode_data_request": 0,
+        "paired_comparisons": 405,
+        "different_outputs": 0,
+        "both_abstain": 0,
+        "both_return": 405,
+        "both_return_different": 0,
+        "both_beyond_data_request": 0,
+        "both_beyond_different": 0
+      },
+      "majority": {
+        "windows": 9,
+        "pairs_per_window": 126,
+        "panel_outputs": 2268,
+        "outputs": {
+          "collect_more_data": 2268
+        },
+        "beyond_data_request": 0,
+        "abstentions": 0,
+        "abstention_reasons": {},
+        "overrode_data_request": 0,
+        "paired_comparisons": 1134,
+        "different_outputs": 0,
+        "both_abstain": 0,
+        "both_return": 1134,
+        "both_return_different": 0,
+        "both_beyond_data_request": 0,
+        "both_beyond_different": 0
+      },
+      "guarded": {
+        "windows": 9,
+        "pairs_per_window": 126,
+        "panel_outputs": 2268,
+        "outputs": {
+          "collect_more_data": 2268
+        },
+        "beyond_data_request": 0,
+        "abstentions": 0,
+        "abstention_reasons": {},
+        "overrode_data_request": 0,
+        "paired_comparisons": 1134,
+        "different_outputs": 0,
+        "both_abstain": 0,
+        "both_return": 1134,
+        "both_return_different": 0,
+        "both_beyond_data_request": 0,
+        "both_beyond_different": 0
+      }
+    },
+    "rate_kg_week": {
+      "single": {
+        "mean_abs_panel_difference": 0.038835,
+        "future_ols_mae": [
+          0.490056,
+          0.494699
+        ]
+      },
+      "median_of_five": {
+        "mean_abs_panel_difference": 0.018648,
+        "future_ols_mae": [
+          0.492685,
+          0.484464
+        ]
+      }
+    }
+  }
+}

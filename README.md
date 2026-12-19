@@ -16,6 +16,16 @@ On an independent dataset, an adaptive blend lowered person-weighted absolute er
 
 Across six years of one independent diary, the adaptive blend cuts mean absolute error from 0.401 to 0.381 kg. The gain appears in every year and narrows to 0.003 kg in 2025. [Methods and results](transfer/README.md)
 
+## Does the cheapest basket stay affordable?
+
+[Compare ten Canadian provinces](https://limingrui679-design.github.io/cutsignal/basket.html) · [Exact search and source files](transfer/basket/README.md)
+
+Across 220 later province-months, the basic selection matched the cheapest feasible basket in every case. Only **134** fit a budget set 10% above the earlier mean. The explorer lets you change the province, budget and selection rule, then remove one category to see when the newer nutrient file overturns a decision.
+
+## Can a recent trend predict the following fortnight?
+
+Holding weight constant had lower person-weighted error than extrapolating the estimated trend in all three [recorded-data comparisons](transfer/plateau/README.md). With intake missing, all 94 eligible histories triggered a request for more data. On nine windows with intake, two five-seed panels had no jointly retained action under a [unanimity rule](transfer/consensus/README.md). The model's latent plateau probability remains uncalibrated on these diaries.
+
 ## When the same person uses two scales
 
 [634 paired mornings](transfer/PAIRED_SCALES.md) show how an offset learned on the first 401 mornings moved the mean difference from −0.18 to about −0.01 kg on the next 233. The spread stayed the same. On 80 separate forecast targets from one of those scales, the adaptive model reduced MAE from 0.441 to 0.404 kg. [Inspect the switch scenarios](https://limingrui679-design.github.io/cutsignal/transfer.html#paired-scales)

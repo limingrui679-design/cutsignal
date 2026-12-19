@@ -85,6 +85,14 @@
       "digest_scope": "Compressed outpatient measurement file bytes",
       "sha256": "6d7c69dbb2c79b9d1de7d1e68f3424ad248821d7c074dc6537d7290774af39b9",
       "attribution": "https://doi.org/10.13026/dp1f-ex47"
+    },
+    "diet-2018": {
+      "credit": "ChrisBow, 2018 calorie, exercise and weight changes, version 1",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/chrisbow/2018-calorie-exercise-and-weight-changes?datasetVersionNumber=1",
+      "terms": "CC0 1.0",
+      "digest_scope": "Uncompressed diet_data.csv member",
+      "sha256": "5487b8e84b0ebdbf477f65d5b025cab0e0e60c8a2cbc05389d48c2697427594c",
+      "attribution": "https://www.kaggle.com/datasets/chrisbow/2018-calorie-exercise-and-weight-changes"
     }
   },
   "replays": {
@@ -224,6 +232,26 @@
         "first_per_person.targets": 29
       },
       "report_sha256": "6c0d7322beb4224a8f31ce02229c7e92852138d32778ff33a9183840370126a8"
+    },
+    "transfer/plateau/study.py": {
+      "inputs": [
+        "krone",
+        "pmdata",
+        "diet-2018"
+      ],
+      "unit": "Historical cutoff and observed future 14-day slope within a person",
+      "comparison": "Audit the original gate before follow-up selection. Compare slope carry-forward with OLS and zero. Latent plateau calibration remains unmeasured.",
+      "protocol": "transfer/plateau/README.md",
+      "report": "transfer/plateau/results.json",
+      "counts": {
+        "s1.modes.as_recorded.eligible": 36,
+        "pmdata.modes.as_recorded.eligible": 58,
+        "diary.modes.as_recorded.eligible": 9,
+        "s1.modes.as_recorded.future_ols.windows": 32,
+        "pmdata.modes.as_recorded.future_ols.windows": 27,
+        "diary.modes.as_recorded.future_ols.windows": 9
+      },
+      "report_sha256": "fc716e1c9cc1b27ab0efc7cf80998d4f4b10f86d4649f8ebdd7516a684972601"
     }
   }
 }

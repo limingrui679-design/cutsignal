@@ -1,0 +1,145 @@
+{
+  "diary_sha256": "5487b8e84b0ebdbf477f65d5b025cab0e0e60c8a2cbc05389d48c2697427594c",
+  "people": 1,
+  "windows": 9,
+  "seeds": [
+    20260820,
+    20260821,
+    20260822,
+    20260823,
+    20260824,
+    20260825,
+    20260826,
+    20260827,
+    20260828,
+    20260829
+  ],
+  "levels": {
+    "4000": {
+      "runs": 90,
+      "seed_pairs": 405,
+      "rate_mean_pair_gap_kg_week": 0.150269,
+      "rate_mean_within_cutoff_sd_kg_week": 0.132094,
+      "posterior_mean_pair_gap": 0.146281,
+      "width_mean_pair_gap_kcal_day": 166.097537,
+      "mean_distinct_start_ancestors": 30.755556,
+      "posterior_threshold_splits": 9,
+      "width_threshold_splits": 159,
+      "action_splits": 183,
+      "unanimous_windows": 0,
+      "labels": {
+        "collect_more_data": 37,
+        "continue": 4,
+        "continue_observing": 49
+      },
+      "guarded_all_partitions": {
+        "windows": 9,
+        "pairs_per_window": 126,
+        "panel_outputs": 2268,
+        "outputs": {
+          "abstain": 1907,
+          "collect_more_data": 149,
+          "continue_observing": 212
+        },
+        "beyond_data_request": 212,
+        "abstentions": 1907,
+        "abstention_reasons": {
+          "action_split": 125,
+          "data_gate_split": 1782
+        },
+        "overrode_data_request": 0,
+        "paired_comparisons": 1134,
+        "different_outputs": 359,
+        "both_abstain": 775,
+        "both_return": 2,
+        "both_return_different": 2,
+        "both_beyond_data_request": 0,
+        "both_beyond_different": 0
+      }
+    },
+    "8000": {
+      "runs": 90,
+      "seed_pairs": 405,
+      "rate_mean_pair_gap_kg_week": 0.130837,
+      "rate_mean_within_cutoff_sd_kg_week": 0.112671,
+      "posterior_mean_pair_gap": 0.120124,
+      "width_mean_pair_gap_kcal_day": 149.5628,
+      "mean_distinct_start_ancestors": 60.911111,
+      "posterior_threshold_splits": 0,
+      "width_threshold_splits": 128,
+      "action_splits": 138,
+      "unanimous_windows": 1,
+      "labels": {
+        "collect_more_data": 52,
+        "continue": 2,
+        "continue_observing": 36
+      },
+      "guarded_all_partitions": {
+        "windows": 9,
+        "pairs_per_window": 126,
+        "panel_outputs": 2268,
+        "outputs": {
+          "abstain": 1536,
+          "collect_more_data": 422,
+          "continue_observing": 310
+        },
+        "beyond_data_request": 310,
+        "abstentions": 1536,
+        "abstention_reasons": {
+          "action_split": 70,
+          "data_gate_split": 1466
+        },
+        "overrode_data_request": 0,
+        "paired_comparisons": 1134,
+        "different_outputs": 478,
+        "both_abstain": 530,
+        "both_return": 128,
+        "both_return_different": 2,
+        "both_beyond_data_request": 126,
+        "both_beyond_different": 0
+      }
+    },
+    "16000": {
+      "runs": 90,
+      "seed_pairs": 405,
+      "rate_mean_pair_gap_kg_week": 0.096037,
+      "rate_mean_within_cutoff_sd_kg_week": 0.082327,
+      "posterior_mean_pair_gap": 0.099312,
+      "width_mean_pair_gap_kcal_day": 133.34779,
+      "mean_distinct_start_ancestors": 132.011111,
+      "posterior_threshold_splits": 0,
+      "width_threshold_splits": 116,
+      "action_splits": 130,
+      "unanimous_windows": 2,
+      "labels": {
+        "collect_more_data": 58,
+        "continue": 2,
+        "continue_observing": 30
+      },
+      "guarded_all_partitions": {
+        "windows": 9,
+        "pairs_per_window": 126,
+        "panel_outputs": 2268,
+        "outputs": {
+          "abstain": 1457,
+          "collect_more_data": 728,
+          "continue_observing": 83
+        },
+        "beyond_data_request": 83,
+        "abstentions": 1457,
+        "abstention_reasons": {
+          "action_split": 105,
+          "data_gate_split": 1352
+        },
+        "overrode_data_request": 0,
+        "paired_comparisons": 1134,
+        "different_outputs": 307,
+        "both_abstain": 575,
+        "both_return": 252,
+        "both_return_different": 0,
+        "both_beyond_data_request": 0,
+        "both_beyond_different": 0
+      }
+    }
+  }
+}
