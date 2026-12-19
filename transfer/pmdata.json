@@ -3,6 +3,22 @@
   "mirror_revision": "2c97bcd6713edd075e1d88fa8401ca0b881c9464",
   "split": "2020-01-01",
   "seed": 20261219,
+  "all_reported_dates": {
+    "people": 15,
+    "days": 1162,
+    "span_days_min_median_max": [
+      78,
+      107,
+      120
+    ],
+    "weekly_min_median_max": [
+      3.1759,
+      5.1682,
+      6.4766
+    ],
+    "at_least_90_days": 14,
+    "at_least_90_days_and_at_most_twice_weekly": 0
+  },
   "by_following_day": {
     "audit": {
       "forms": 1569,
@@ -13,6 +29,22 @@
       "warmup": 47,
       "asof_replayed": 267,
       "late_label": 7
+    },
+    "cadence": {
+      "people": 15,
+      "days": 1034,
+      "span_days_min_median_max": [
+        78,
+        106,
+        117
+      ],
+      "weekly_min_median_max": [
+        2.2842,
+        4.4775,
+        6.4717
+      ],
+      "at_least_90_days": 14,
+      "at_least_90_days_and_at_most_twice_weekly": 0
     },
     "training_targets": 443,
     "training_people": 15,
@@ -142,6 +174,22 @@
       "warmup": 39,
       "asof_replayed": 0,
       "late_label": 0
+    },
+    "cadence": {
+      "people": 13,
+      "days": 586,
+      "span_days_min_median_max": [
+        48,
+        103,
+        114
+      ],
+      "weekly_min_median_max": [
+        0.253,
+        3.2308,
+        6.0625
+      ],
+      "at_least_90_days": 9,
+      "at_least_90_days_and_at_most_twice_weekly": 2
     },
     "training_targets": 249,
     "training_people": 11,

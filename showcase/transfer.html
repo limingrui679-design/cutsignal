@@ -75,6 +75,21 @@
 <details><summary>What changes with same-day reporting?</summary><p>Keeping only weights submitted on the day they describe leaves 298 test reports from 12 people. The rule always chose the last reading. Its error was 0.42647 kg, compared with 0.45931 kg for the continuous blend.</p></details>
 <div class="links"><a href="https://github.com/limingrui679-design/cutsignal/blob/main/transfer/PMDATA.md">Timing rules and paired comparison ↗</a><a href="https://doi.org/10.1145/3339825.3394926">Thambawita et al., PMData ↗</a><a href="https://creativecommons.org/licenses/by/4.0/">Adapted under CC BY 4.0 ↗</a></div>
 </section>
+<section class="card" aria-labelledby="sparse">
+<p class="kicker">Clinical records · 29 people · 584 forecasts</p>
+<h2 id="sparse">What if weeks pass between readings?</h2>
+<p>No original PMData diary averaged two or fewer reports a week over 90 days or more. For a separate check, we used naturally spaced weights from the public MIMIC-IV demo. We counted a forecast only when the earlier record already met both conditions.</p>
+<table><caption>Mean absolute error in kg · Equal weight per person · Longer gaps are subsets</caption>
+<thead><tr><th scope="col">Gap</th><th scope="col">Forecasts</th><th scope="col">Last reading</th><th scope="col">Median of three</th><th scope="col">Adaptive</th></tr></thead>
+<tbody>
+<tr><th scope="row">All gaps</th><td data-name="Forecasts">584</td><td data-name="Last reading">2.721</td><td data-name="Median of three">2.793</td><td data-name="Adaptive">2.925</td></tr>
+<tr><th scope="row">Over 7 days</th><td data-name="Forecasts">415</td><td data-name="Last reading">2.818</td><td data-name="Median of three">2.863</td><td data-name="Adaptive">2.996</td></tr>
+<tr><th scope="row">Over 30 days</th><td data-name="Forecasts">228</td><td data-name="Last reading">3.295</td><td data-name="Median of three">3.319</td><td data-name="Adaptive">3.493</td></tr>
+</tbody></table>
+<p>At a median gap of 21 days, the last reading had 0.203 kg less error than the four-reading adaptive rule. The 95% paired interval for that advantage was 0.016 to 0.450 kg.</p>
+<details><summary>How sensitive is the result?</summary><p>Using only the first eligible forecast per person or dropping dates with multiple weights kept the same ranking. Both intervals included zero. The records reflect clinical visits, so the result cannot tell us how well the methods work with infrequent home weigh-ins.</p></details>
+<div class="links"><a href="https://github.com/limingrui679-design/cutsignal/blob/main/transfer/SPARSE.md">Within-person clock and checks ↗</a><a href="https://doi.org/10.13026/dp1f-ex47">Johnson et al., MIMIC-IV demo v2.2 ↗</a><a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0 ↗</a></div>
+</section>
 <section class="card" aria-labelledby="competition">
 <h2 id="competition">What if the next weigh-in is a year away?</h2>
 <p>One fifth weigh-in per adult competition profile. The median interval was 364 days. These are competition records, separate from the home diaries.</p>

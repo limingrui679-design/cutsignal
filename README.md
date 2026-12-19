@@ -28,6 +28,10 @@ Two more public scale diaries add **570 forecast dates**, including **45 returns
 
 [15 PMData diaries](https://limingrui679-design.github.io/cutsignal/transfer.html#diaries) contribute 537 held-out reports. For each person, a rule learned from other people's earlier reports chose between the adaptive forecast and the last available weight. Its mean absolute error was 0.30402 kg versus 0.30461 kg for the last reading. The paired interval includes zero. [How we accounted for late submissions](transfer/PMDATA.md) · [Thambawita et al., PMData](https://doi.org/10.1145/3339825.3394926) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
+## Do sparse records change the ranking?
+
+No original PMData diary averaged two or fewer reports a week over at least 90 days. In a separate [MIMIC-IV demo comparison](https://limingrui679-design.github.io/cutsignal/transfer.html#sparse), 29 people contributed 584 forecasts after qualifying on prior dates alone. With a median gap of 21 days, the last reading beat the four-reading adaptive rule, 2.721 versus 2.925 kg mean absolute error. [Eligibility and sensitivity checks](transfer/SPARSE.md) · [Johnson et al., MIMIC-IV Clinical Database Demo v2.2](https://doi.org/10.13026/dp1f-ex47) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
+
 ## How far does the model travel?
 
 On **1,631 adult competition profiles**, the typical gap to the next weigh-in was 364 days. The last reading had lower error than the adaptive model (2.097 vs 2.116 kg), but the paired bootstrap interval includes zero. This tests a very different setting from home scales. [Inspect the long-gap experiment](transfer/COMPETITION.md)

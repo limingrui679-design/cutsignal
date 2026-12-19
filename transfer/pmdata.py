@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date, datetime
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 import numpy as np
 
@@ -100,6 +100,32 @@ def read_diary(content, max_delay):
                 continue
         reports[day] = stamp, float(row["weight"])
     return dict(sorted(reports.items())), totals
+
+
+def cadence(diaries):
+    """Count distinct dates before any selection on frequency. Return only cohort-level bounds."""
+    dates = [sorted(set(days)) for days in diaries if days]
+    spans = [(days[-1] - days[0]).days + 1 for days in dates]
+    rates = [len(days) * 7 / span for days, span in zip(dates, spans, strict=True)]
+    return {
+        "people": len(dates),
+        "days": sum(map(len, dates)),
+        "span_days_min_median_max": [min(spans), median(spans), max(spans)],
+        "weekly_min_median_max": [round(x, 4) for x in (min(rates), median(rates), max(rates))],
+        "at_least_90_days": sum(span >= 90 for span in spans),
+        "at_least_90_days_and_at_most_twice_weekly": sum(
+            span >= 90 and rate <= 2 for span, rate in zip(spans, rates, strict=True)
+        ),
+    }
+
+
+def natural_dates(content):
+    # This audit includes delayed reports, independent of the timing rules for the forecast.
+    return {
+        datetime.strptime(row["date"], "%d/%m/%Y").date()
+        for row in csv.DictReader(io.StringIO(content.decode("utf-8-sig")))
+        if row["weight"]
+    }
 
 
 def losses(values):
@@ -204,9 +230,10 @@ def paired_summary(early, late, gap_band=None):
 
 
 def study(files, max_delay):
-    early, late, totals = [], [], {}
+    early, late, totals, dates = [], [], {}, []
     for data in files:
         reports, parsing = read_diary(data, max_delay)
+        dates.append(list(reports))
         train, test, scores = replay(reports)
         for key, count in (parsing | scores).items():
             totals[key] = totals.get(key, 0) + count
@@ -214,6 +241,7 @@ def study(files, max_delay):
         late.append(test)
     return {
         "audit": totals,
+        "cadence": cadence(dates),
         "training_targets": sum(map(len, early)),
         "training_people": sum(bool(g) for g in early),
         "after_week": sum(r.gap > 7 for g in late for r in g),
@@ -229,6 +257,7 @@ def compute(files):
         "mirror_revision": REV,
         "split": SPLIT.isoformat(),
         "seed": SEED,
+        "all_reported_dates": cadence([natural_dates(content) for content in files]),
         "by_following_day": study(files, 1),
         "same_day_only": study(files, 0),
     }

@@ -1,0 +1,179 @@
+{
+  "source": "https://physionet.org/files/mimic-iv-demo/2.2/hosp/omr.csv.gz",
+  "sha256": "6d7c69dbb2c79b9d1de7d1e68f3424ad248821d7c074dc6537d7290774af39b9",
+  "seeds": [
+    20260820,
+    20260821,
+    20260822
+  ],
+  "weight_rows": 941,
+  "people_with_weight": 69,
+  "recorded_days": 805,
+  "repeated_days": 29,
+  "eligible_full_series": {
+    "people": 29,
+    "days": 716,
+    "span_days_min_median_max": [
+      267,
+      1225,
+      3207
+    ],
+    "weekly_min_median_max": [
+      0.0271,
+      0.1092,
+      0.5257
+    ],
+    "at_least_90_days": 29,
+    "at_least_90_days_and_at_most_twice_weekly": 29
+  },
+  "all": {
+    "people": 29,
+    "targets": 584,
+    "gap_median_days": 21.0,
+    "last_median_adaptive_mae_kg": [
+      2.72149,
+      2.79268,
+      2.92489
+    ],
+    "adaptive_gain_kg": -0.2034,
+    "gain_95_kg": [
+      -0.44974,
+      -0.01612
+    ],
+    "gain_by_seed_kg": [
+      -0.2034,
+      -0.19932,
+      -0.151
+    ],
+    "wins_ties_losses": [
+      7,
+      4,
+      18
+    ]
+  },
+  "first_per_person": {
+    "people": 29,
+    "targets": 29,
+    "gap_median_days": 42,
+    "last_median_adaptive_mae_kg": [
+      2.97963,
+      3.36831,
+      3.41763
+    ],
+    "adaptive_gain_kg": -0.43799,
+    "gain_95_kg": [
+      -1.13374,
+      0.01047
+    ],
+    "gain_by_seed_kg": [
+      -0.43799,
+      -0.41989,
+      -0.36001
+    ],
+    "wins_ties_losses": [
+      5,
+      17,
+      7
+    ]
+  },
+  "within_week": {
+    "people": 14,
+    "targets": 169,
+    "gap_median_days": 3,
+    "last_median_adaptive_mae_kg": [
+      2.16725,
+      2.88167,
+      2.50731
+    ],
+    "adaptive_gain_kg": -0.34006,
+    "gain_95_kg": [
+      -1.45719,
+      0.6905
+    ],
+    "gain_by_seed_kg": [
+      -0.34006,
+      -0.35184,
+      -0.35753
+    ],
+    "wins_ties_losses": [
+      4,
+      5,
+      5
+    ]
+  },
+  "after_week": {
+    "people": 29,
+    "targets": 415,
+    "gap_median_days": 34,
+    "last_median_adaptive_mae_kg": [
+      2.81827,
+      2.86332,
+      2.99628
+    ],
+    "adaptive_gain_kg": -0.17801,
+    "gain_95_kg": [
+      -0.41407,
+      -0.01041
+    ],
+    "gain_by_seed_kg": [
+      -0.17801,
+      -0.17419,
+      -0.12422
+    ],
+    "wins_ties_losses": [
+      8,
+      4,
+      17
+    ]
+  },
+  "after_month": {
+    "people": 28,
+    "targets": 228,
+    "gap_median_days": 58.0,
+    "last_median_adaptive_mae_kg": [
+      3.29481,
+      3.31886,
+      3.49276
+    ],
+    "adaptive_gain_kg": -0.19795,
+    "gain_95_kg": [
+      -0.42282,
+      -0.04806
+    ],
+    "gain_by_seed_kg": [
+      -0.19795,
+      -0.19394,
+      -0.14462
+    ],
+    "wins_ties_losses": [
+      5,
+      5,
+      18
+    ]
+  },
+  "single_record_days_only": {
+    "people": 29,
+    "targets": 563,
+    "gap_median_days": 22,
+    "last_median_adaptive_mae_kg": [
+      2.77763,
+      2.85081,
+      2.88458
+    ],
+    "adaptive_gain_kg": -0.10695,
+    "gain_95_kg": [
+      -0.23743,
+      0.01007
+    ],
+    "gain_by_seed_kg": [
+      -0.10695,
+      -0.10902,
+      -0.0581
+    ],
+    "wins_ties_losses": [
+      7,
+      5,
+      17
+    ]
+  }
+}

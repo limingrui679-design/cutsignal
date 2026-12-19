@@ -13,6 +13,18 @@
 
 **When only same-day submissions count**, 298 test reports from 12 people remain. The last reading scores 0.42647 kg and the continuous blend 0.45931 kg. The donor policy always selects the last reading. This stricter comparison changes both the set of people and the sequence of available dates.
 
+## How frequently did people actually report?
+
+We count distinct dates with a weight, including late reports for the first row. Each diary's rate is seven times its date count divided by the number of days from first through last, inclusive. The table gives the minimum, median and maximum across nonempty diaries.
+
+| Dates counted | Diaries | Dates | Span in days | Reports per week | ≥90 days | ≥90 days and ≤2/week |
+| --- | ---: | ---: | --- | --- | ---: | ---: |
+| All reported weights | 15 | 1,162 | 78 / 107 / 120 | 3.18 / 5.17 / 6.48 | 14 | 0 |
+| Submitted by following day | 15 | 1,034 | 78 / 106 / 117 | 2.28 / 4.48 / 6.47 | 14 | 0 |
+| Submitted same day | 13 | 586 | 48 / 103 / 114 | 0.25 / 3.23 / 6.06 | 9 | 2 |
+
+The two sparse cases in the final row appear only after removing late submissions. A [separate clinical record comparison](SPARSE.md) checks naturally infrequent observations without thinning diaries.
+
 ## Two clocks and two holdouts
 
 The self-reported weights in [Simula PMData](https://datasets.simula.no/pmdata/) have both a **reported date** and a **submission timestamp**. Yesterday's reading might arrive this afternoon. A forecast made at the start of today cannot use it.

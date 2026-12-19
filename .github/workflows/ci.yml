@@ -53,6 +53,9 @@ jobs:
       - name: Replay the PMData diary holdout against pinned source bytes
         if: matrix.python-version == '3.12'
         run: python transfer/pmdata.py --check
+      - name: Verify low-frequency histories in the MIMIC-IV open demo
+        if: matrix.python-version == '3.12'
+        run: python transfer/sparse.py --check
       - name: Require full engineering score
         run: python scripts/score_project.py
       - name: Upload machine evidence
