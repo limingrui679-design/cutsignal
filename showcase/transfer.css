@@ -14,6 +14,9 @@ h2{font-size:clamp(21px,2.1vw,29px);line-height:1.2;letter-spacing:-.025em}
 .hero>p{font-size:clamp(17px,1.42vw,21px);line-height:1.5}
 .card{border:1px solid #cbd6d2;border-radius:14px;background:#fff;padding:clamp(16px,2.2vw,30px)}
 .meta{padding-bottom:13px;border-bottom:1px solid #dce3df}
+.card+.card{margin-top:20px;display:grid;gap:16px;font-variant-numeric:tabular-nums}
+.card+.card p{max-width:82ch}
+.card+.card strong{color:var(--ink)}
 label{font-size:15px;font-weight:bold;display:flex;align-items:center;gap:12px}
 select{font:inherit;border:1px solid var(--ink);color:var(--ink);background:#fff;padding:9px;border-radius:6px;max-width:100%;min-height:44px}
 .hint{margin:13px 0 20px;color:#3e535b;font-size:16px}

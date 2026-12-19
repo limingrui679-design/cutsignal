@@ -1,0 +1,211 @@
+{
+  "methods": [
+    "Persistence",
+    "Restart with fallback",
+    "Continuous adaptive L1"
+  ],
+  "sha256": {
+    "RENPHO": "06eb61d89b76f99121766cfdaa99f1b867812c50d2f56353ab8549030ab3fe0b",
+    "Withings": "80c4eac7368aad68a6ee600248d8dec24dc1506c5e267f4bf121b28ce48aacc2"
+  },
+  "RENPHO": {
+    "first": {
+      "rows": 710,
+      "days": 548,
+      "span_days": 1320,
+      "median_gap_days": 1,
+      "max_gap_days": 62,
+      "all": {
+        "targets": 545,
+        "restart_active": 472,
+        "mae_kg": [
+          0.50257,
+          0.50763,
+          0.5115
+        ],
+        "continuous_wins_vs_last": 250
+      },
+      "by_gap_days": {
+        "1": {
+          "targets": 367,
+          "restart_active": 348,
+          "mae_kg": [
+            0.43706,
+            0.43983,
+            0.44242
+          ],
+          "continuous_wins_vs_last": 171
+        },
+        "2-7": {
+          "targets": 144,
+          "restart_active": 124,
+          "mae_kg": [
+            0.54792,
+            0.56,
+            0.56576
+          ],
+          "continuous_wins_vs_last": 64
+        },
+        "8+": {
+          "targets": 34,
+          "restart_active": 0,
+          "mae_kg": [
+            1.01765,
+            1.01765,
+            1.02725
+          ],
+          "continuous_wins_vs_last": 15
+        }
+      }
+    },
+    "last": {
+      "rows": 710,
+      "days": 548,
+      "span_days": 1320,
+      "median_gap_days": 1,
+      "max_gap_days": 62,
+      "all": {
+        "targets": 545,
+        "restart_active": 472,
+        "mae_kg": [
+          0.50028,
+          0.50144,
+          0.50646
+        ],
+        "continuous_wins_vs_last": 249
+      },
+      "by_gap_days": {
+        "1": {
+          "targets": 367,
+          "restart_active": 348,
+          "mae_kg": [
+            0.43025,
+            0.43307,
+            0.43715
+          ],
+          "continuous_wins_vs_last": 169
+        },
+        "2-7": {
+          "targets": 144,
+          "restart_active": 124,
+          "mae_kg": [
+            0.5375,
+            0.5347,
+            0.54773
+          ],
+          "continuous_wins_vs_last": 65
+        },
+        "8+": {
+          "targets": 34,
+          "restart_active": 0,
+          "mae_kg": [
+            1.09853,
+            1.09853,
+            1.07988
+          ],
+          "continuous_wins_vs_last": 15
+        }
+      }
+    }
+  },
+  "Withings": {
+    "first": {
+      "rows": 69,
+      "days": 28,
+      "span_days": 173,
+      "median_gap_days": 5,
+      "max_gap_days": 18,
+      "all": {
+        "targets": 25,
+        "restart_active": 10,
+        "mae_kg": [
+          0.46568,
+          0.48101,
+          0.45597
+        ],
+        "continuous_wins_vs_last": 10
+      },
+      "by_gap_days": {
+        "1": {
+          "targets": 2,
+          "restart_active": 1,
+          "mae_kg": [
+            0.336,
+            0.37604,
+            0.41306
+          ],
+          "continuous_wins_vs_last": 0
+        },
+        "2-7": {
+          "targets": 12,
+          "restart_active": 9,
+          "mae_kg": [
+            0.45808,
+            0.48336,
+            0.43319
+          ],
+          "continuous_wins_vs_last": 6
+        },
+        "8+": {
+          "targets": 11,
+          "restart_active": 0,
+          "mae_kg": [
+            0.49755,
+            0.49755,
+            0.48863
+          ],
+          "continuous_wins_vs_last": 4
+        }
+      }
+    },
+    "last": {
+      "rows": 69,
+      "days": 28,
+      "span_days": 173,
+      "median_gap_days": 5,
+      "max_gap_days": 18,
+      "all": {
+        "targets": 25,
+        "restart_active": 10,
+        "mae_kg": [
+          0.53444,
+          0.56419,
+          0.52908
+        ],
+        "continuous_wins_vs_last": 10
+      },
+      "by_gap_days": {
+        "1": {
+          "targets": 2,
+          "restart_active": 1,
+          "mae_kg": [
+            0.239,
+            0.29482,
+            0.29498
+          ],
+          "continuous_wins_vs_last": 0
+        },
+        "2-7": {
+          "targets": 12,
+          "restart_active": 9,
+          "mae_kg": [
+            0.56392,
+            0.61659,
+            0.56761
+          ],
+          "continuous_wins_vs_last": 7
+        },
+        "8+": {
+          "targets": 11,
+          "restart_active": 0,
+          "mae_kg": [
+            0.556,
+            0.556,
+            0.52961
+          ],
+          "continuous_wins_vs_last": 3
+        }
+      }
+    }
+  }
+}

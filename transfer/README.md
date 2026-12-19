@@ -1,5 +1,7 @@
 # Does the next reading get easier to predict?
 
+**Follow-up:** [Two new scale exports with real gaps of up to 62 days](NATURAL.md) test whether restarting still helps when the comparison includes days the original model skipped.
+
 6 calendar years · 1,175 forecasts · 4 sampling schedules
 
 Across six years of one independent diary, the adaptive blend cuts mean absolute error from 0.401 to 0.381 kg. The gain appears in every year and narrows to 0.003 kg in 2025.
