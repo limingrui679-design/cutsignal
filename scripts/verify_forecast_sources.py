@@ -132,6 +132,12 @@ def validate(registry, root=ROOT):
         declared = {sources[key]["sha256"] for key in replay["inputs"]}
         require(len(declared) == len(replay["inputs"]), f"{runner}: duplicate input")
         actual = pins(path)
+        if runner == "transfer/visit_offsets.py":
+            require(
+                'python -B -m transfer.visit_offsets "$RUNNER_TEMP/visits.xml" --check' in workflow,
+                "Missing visit replay",
+            )
+            require(result["source_sha256"] == sources["fit-blue"]["sha256"], "Unexpected manuscript")
         if runner in {"transfer/intervals.py", "transfer/return_gap.py"}:
             for shared in ("validation/replay.py", "transfer/replay.py", "transfer/natural.py", "transfer/pmdata.py"):
                 actual.update(pins(root / shared))

@@ -1,0 +1,506 @@
+{
+  "doi": "10.1002/oby.22512",
+  "source_sha256": "9feff77e760d5db5e87c9e0d6c8895ea3274973775322caedca2ab086d30a274",
+  "baseline_same_day": 164,
+  "month_4_same_day": 140,
+  "month_12_same_day": 62,
+  "comparisons": [
+    {
+      "months": [
+        0,
+        4
+      ],
+      "matching": "same_time",
+      "train_n": 164,
+      "test_n": 140,
+      "count_basis": "matching_table",
+      "median": {
+        "offset_kg": -1.4,
+        "mae_reduction_kg": [
+          -1.4,
+          -0.68
+        ]
+      },
+      "maximin": {
+        "offset_kg": -0.05,
+        "mae_reduction_kg": [
+          -0.05,
+          -0.024285
+        ]
+      }
+    },
+    {
+      "months": [
+        0,
+        4
+      ],
+      "matching": "same_average",
+      "train_n": 164,
+      "test_n": 140,
+      "count_basis": "matching_table",
+      "median": {
+        "offset_kg": -0.6,
+        "mae_reduction_kg": [
+          -0.6,
+          -0.291428
+        ]
+      },
+      "maximin": {
+        "offset_kg": -0.05,
+        "mae_reduction_kg": [
+          -0.05,
+          -0.024285
+        ]
+      }
+    },
+    {
+      "months": [
+        0,
+        4
+      ],
+      "matching": "week_time",
+      "train_n": 237,
+      "test_n": 179,
+      "count_basis": "matching_table",
+      "median": {
+        "offset_kg": -0.4,
+        "mae_reduction_kg": [
+          -0.4,
+          -0.194413
+        ]
+      },
+      "maximin": {
+        "offset_kg": 0.0,
+        "mae_reduction_kg": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "months": [
+        0,
+        4
+      ],
+      "matching": "week_average",
+      "train_n": 237,
+      "test_n": 179,
+      "count_basis": "matching_table",
+      "median": {
+        "offset_kg": 0.6,
+        "mae_reduction_kg": [
+          0.115642,
+          0.479889
+        ],
+        "extra_adverse_pairs_to_lose_guarantee": 35
+      },
+      "maximin": {
+        "offset_kg": 0.0,
+        "mae_reduction_kg": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "months": [
+        0,
+        12
+      ],
+      "matching": "same_time",
+      "train_n": 164,
+      "test_n": 62,
+      "count_basis": "matching_table",
+      "median": {
+        "offset_kg": -1.4,
+        "mae_reduction_kg": [
+          -1.4,
+          -0.632258
+        ]
+      },
+      "maximin": {
+        "offset_kg": -0.05,
+        "mae_reduction_kg": [
+          -0.05,
+          -0.02258
+        ]
+      }
+    },
+    {
+      "months": [
+        0,
+        12
+      ],
+      "matching": "same_time",
+      "train_n": 164,
+      "test_n": 140,
+      "count_basis": "header_sensitivity",
+      "median": {
+        "offset_kg": -1.4,
+        "mae_reduction_kg": [
+          -1.4,
+          -0.68
+        ]
+      },
+      "maximin": {
+        "offset_kg": -0.05,
+        "mae_reduction_kg": [
+          -0.05,
+          -0.024285
+        ]
+      }
+    },
+    {
+      "months": [
+        0,
+        12
+      ],
+      "matching": "same_average",
+      "train_n": 164,
+      "test_n": 62,
+      "count_basis": "matching_table",
+      "median": {
+        "offset_kg": -0.6,
+        "mae_reduction_kg": [
+          -0.6,
+          -0.270967
+        ]
+      },
+      "maximin": {
+        "offset_kg": -0.05,
+        "mae_reduction_kg": [
+          -0.05,
+          -0.02258
+        ]
+      }
+    },
+    {
+      "months": [
+        0,
+        12
+      ],
+      "matching": "same_average",
+      "train_n": 164,
+      "test_n": 140,
+      "count_basis": "header_sensitivity",
+      "median": {
+        "offset_kg": -0.6,
+        "mae_reduction_kg": [
+          -0.6,
+          -0.291428
+        ]
+      },
+      "maximin": {
+        "offset_kg": -0.05,
+        "mae_reduction_kg": [
+          -0.05,
+          -0.024285
+        ]
+      }
+    },
+    {
+      "months": [
+        0,
+        12
+      ],
+      "matching": "week_time",
+      "train_n": 237,
+      "test_n": 114,
+      "count_basis": "matching_table",
+      "median": {
+        "offset_kg": -0.4,
+        "mae_reduction_kg": [
+          -0.4,
+          -0.189473
+        ]
+      },
+      "maximin": {
+        "offset_kg": 0.0,
+        "mae_reduction_kg": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "months": [
+        0,
+        12
+      ],
+      "matching": "week_time",
+      "train_n": 237,
+      "test_n": 179,
+      "count_basis": "header_sensitivity",
+      "median": {
+        "offset_kg": -0.4,
+        "mae_reduction_kg": [
+          -0.4,
+          -0.194413
+        ]
+      },
+      "maximin": {
+        "offset_kg": 0.0,
+        "mae_reduction_kg": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "months": [
+        0,
+        12
+      ],
+      "matching": "week_average",
+      "train_n": 237,
+      "test_n": 114,
+      "count_basis": "matching_table",
+      "median": {
+        "offset_kg": 0.6,
+        "mae_reduction_kg": [
+          0.063157,
+          0.434211
+        ],
+        "extra_adverse_pairs_to_lose_guarantee": 12
+      },
+      "maximin": {
+        "offset_kg": 0.0,
+        "mae_reduction_kg": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "months": [
+        0,
+        12
+      ],
+      "matching": "week_average",
+      "train_n": 237,
+      "test_n": 179,
+      "count_basis": "header_sensitivity",
+      "median": {
+        "offset_kg": 0.6,
+        "mae_reduction_kg": [
+          0.065363,
+          0.431844
+        ],
+        "extra_adverse_pairs_to_lose_guarantee": 20
+      },
+      "maximin": {
+        "offset_kg": 0.0,
+        "mae_reduction_kg": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "months": [
+        4,
+        12
+      ],
+      "matching": "same_time",
+      "train_n": 140,
+      "test_n": 62,
+      "count_basis": "matching_table",
+      "median": {
+        "offset_kg": 1.0,
+        "mae_reduction_kg": [
+          0.11129,
+          0.751613
+        ],
+        "extra_adverse_pairs_to_lose_guarantee": 7
+      },
+      "maximin": {
+        "offset_kg": 0.35,
+        "mae_reduction_kg": [
+          0.158064,
+          0.35
+        ],
+        "extra_adverse_pairs_to_lose_guarantee": 28
+      }
+    },
+    {
+      "months": [
+        4,
+        12
+      ],
+      "matching": "same_time",
+      "train_n": 140,
+      "test_n": 140,
+      "count_basis": "header_sensitivity",
+      "median": {
+        "offset_kg": 1.0,
+        "mae_reduction_kg": [
+          0.135714,
+          0.732858
+        ],
+        "extra_adverse_pairs_to_lose_guarantee": 19
+      },
+      "maximin": {
+        "offset_kg": 0.35,
+        "mae_reduction_kg": [
+          0.17,
+          0.35
+        ],
+        "extra_adverse_pairs_to_lose_guarantee": 68
+      }
+    },
+    {
+      "months": [
+        4,
+        12
+      ],
+      "matching": "same_average",
+      "train_n": 140,
+      "test_n": 62,
+      "count_basis": "matching_table",
+      "median": {
+        "offset_kg": 1.0,
+        "mae_reduction_kg": [
+          0.062903,
+          0.706452
+        ],
+        "extra_adverse_pairs_to_lose_guarantee": 4
+      },
+      "maximin": {
+        "offset_kg": 0.35,
+        "mae_reduction_kg": [
+          0.109677,
+          0.35
+        ],
+        "extra_adverse_pairs_to_lose_guarantee": 20
+      }
+    },
+    {
+      "months": [
+        4,
+        12
+      ],
+      "matching": "same_average",
+      "train_n": 140,
+      "test_n": 140,
+      "count_basis": "header_sensitivity",
+      "median": {
+        "offset_kg": 1.0,
+        "mae_reduction_kg": [
+          0.085714,
+          0.684286
+        ],
+        "extra_adverse_pairs_to_lose_guarantee": 12
+      },
+      "maximin": {
+        "offset_kg": 0.35,
+        "mae_reduction_kg": [
+          0.12,
+          0.35
+        ],
+        "extra_adverse_pairs_to_lose_guarantee": 48
+      }
+    },
+    {
+      "months": [
+        4,
+        12
+      ],
+      "matching": "week_time",
+      "train_n": 179,
+      "test_n": 114,
+      "count_basis": "matching_table",
+      "median": {
+        "offset_kg": 1.0,
+        "mae_reduction_kg": [
+          0.028947,
+          0.666667
+        ],
+        "extra_adverse_pairs_to_lose_guarantee": 4
+      },
+      "maximin": {
+        "offset_kg": 0.25,
+        "mae_reduction_kg": [
+          0.118421,
+          0.25
+        ],
+        "extra_adverse_pairs_to_lose_guarantee": 54
+      }
+    },
+    {
+      "months": [
+        4,
+        12
+      ],
+      "matching": "week_time",
+      "train_n": 179,
+      "test_n": 179,
+      "count_basis": "header_sensitivity",
+      "median": {
+        "offset_kg": 1.0,
+        "mae_reduction_kg": [
+          0.033519,
+          0.66257
+        ],
+        "extra_adverse_pairs_to_lose_guarantee": 6
+      },
+      "maximin": {
+        "offset_kg": 0.25,
+        "mae_reduction_kg": [
+          0.121508,
+          0.25
+        ],
+        "extra_adverse_pairs_to_lose_guarantee": 87
+      }
+    },
+    {
+      "months": [
+        4,
+        12
+      ],
+      "matching": "week_average",
+      "train_n": 179,
+      "test_n": 114,
+      "count_basis": "matching_table",
+      "median": {
+        "offset_kg": 1.0,
+        "mae_reduction_kg": [
+          -0.071053,
+          0.568422
+        ]
+      },
+      "maximin": {
+        "offset_kg": 0.25,
+        "mae_reduction_kg": [
+          0.069298,
+          0.25
+        ],
+        "extra_adverse_pairs_to_lose_guarantee": 32
+      }
+    },
+    {
+      "months": [
+        4,
+        12
+      ],
+      "matching": "week_average",
+      "train_n": 179,
+      "test_n": 179,
+      "count_basis": "header_sensitivity",
+      "median": {
+        "offset_kg": 1.0,
+        "mae_reduction_kg": [
+          -0.06704,
+          0.564246
+        ]
+      },
+      "maximin": {
+        "offset_kg": 0.25,
+        "mae_reduction_kg": [
+          0.071229,
+          0.25
+        ],
+        "extra_adverse_pairs_to_lose_guarantee": 51
+      }
+    }
+  ]
+}

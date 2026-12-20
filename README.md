@@ -40,6 +40,8 @@ Holding weight constant had lower person-weighted error than extrapolating the e
 
 [634 paired mornings](transfer/PAIRED_SCALES.md) show how an offset learned on the first 401 mornings moved the mean difference from −0.18 to about −0.01 kg on the next 233. The spread stayed the same. On 80 separate forecast targets from one of those scales, the adaptive model reduced MAE from 0.441 to 0.404 kg. [Inspect the switch scenarios](https://limingrui679-design.github.io/cutsignal/transfer.html#paired-scales)
 
+[Does a correction survive the next visit?](transfer/VISIT_OFFSETS.md) Across three Fit Blue visits, the signed same-day median changed direction. Carrying the enrolment correction into month 4 raised mean absolute disagreement by at least 0.68 kg. The new comparison uses published quartiles to bound the effect under four matching rules.
+
 ## What happens after a real break in weighing?
 
 Two more public scale diaries add **570 forecast dates**, including **45 returns after more than a week**. Continuing the adaptive model across gaps beat the last reading on the sparse Withings series (0.456 vs 0.466 kg MAE), but not on the longer RENPHO series (0.512 vs 0.503 kg). Choosing the last rather than the first daily reading preserved this split. [Compare the three policies](transfer/NATURAL.md)

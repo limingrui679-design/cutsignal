@@ -73,6 +73,11 @@ jobs:
       - name: Recompute the two published scale chart comparisons
         if: matrix.python-version == '3.12'
         run: python -m transfer.paired_scales --check
+      - name: Rebuild paired visit bounds from the pinned Fit Blue manuscript
+        if: matrix.python-version == '3.12'
+        run: |
+          curl -fsSL --retry 3 --max-time 120 --max-filesize 2000000 'https://pmc-oa-opendata.s3.amazonaws.com/PMC7575123.1/PMC7575123.1.xml' -o "$RUNNER_TEMP/visits.xml"
+          python -B -m transfer.visit_offsets "$RUNNER_TEMP/visits.xml" --check
       - name: Audit the original evidence gate and observed future slopes
         if: matrix.python-version == '3.12'
         run: |

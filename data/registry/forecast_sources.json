@@ -109,6 +109,14 @@
       "digest_scope": "Original XLSX workbook",
       "sha256": "ad993aba885b86aea671746b748a43d0e4586de8f03c53d3494b6e39868391d9",
       "attribution": "https://doi.org/10.5281/zenodo.18506148"
+    },
+    "fit-blue": {
+      "credit": "Pebley et al., Measurement Equivalence of E-Scale and In-Person Clinic Weights, Tables 1–4",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7575123.1/PMC7575123.1.xml",
+      "terms": "PMC manuscript for text mining. Extracted aggregate facts only. No redistribution of article or participant data.",
+      "digest_scope": "PMC7575123.1 full JATS XML bytes",
+      "sha256": "9feff77e760d5db5e87c9e0d6c8895ea3274973775322caedca2ab086d30a274",
+      "attribution": "https://doi.org/10.1002/oby.22512"
     }
   },
   "replays": {
@@ -363,6 +371,21 @@
         "sources.published_chart.days_2_to_7.n": 1
       },
       "report_sha256": "2aca1bfbd2430ffb4ea8c4fcecb5bb5e5d4164049aa7291d2790b3aa98b3cb44"
+    },
+    "transfer/visit_offsets.py": {
+      "inputs": [
+        "fit-blue"
+      ],
+      "protocol": "transfer/VISIT_OFFSETS.md",
+      "unit": "One paired electronic and clinic reading at a visit, summarized by match protocol",
+      "comparison": "Earlier median and maximin offsets versus raw, at later visits",
+      "report": "transfer/visit_offsets.json",
+      "counts": {
+        "baseline_same_day": 164,
+        "month_4_same_day": 140,
+        "month_12_same_day": 62
+      },
+      "report_sha256": "331806814512c09d9201b185b0228c8ce0b805006d9a49c3d8733182aa4bf859"
     }
   }
 }
