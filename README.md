@@ -44,6 +44,8 @@ Holding weight constant had lower person-weighted error than extrapolating the e
 
 Two more public scale diaries add **570 forecast dates**, including **45 returns after more than a week**. Continuing the adaptive model across gaps beat the last reading on the sparse Withings series (0.456 vs 0.466 kg MAE), but not on the longer RENPHO series (0.512 vs 0.503 kg). Choosing the last rather than the first daily reading preserved this split. [Compare the three policies](transfer/NATURAL.md)
 
+[Should the interval widen after a gap?](transfer/RETURN_GAP.md) Across 34 RENPHO returns after more than a week, coverage increased from 22 to 29 readings at the cost of about 1 kg in extra width. Results across five sources show when wider intervals hurt the score.
+
 [Do 90% intervals travel across diaries?](transfer/INTERVALS.md) Updating the radius with a person's earlier errors raised average coverage from 82.69% to 89.88% on 15 PMData diaries. On the 25-date Withings test the same rule missed four dates, up from two.
 
 ## Can another person's diary tell us when to use a trend?

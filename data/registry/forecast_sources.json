@@ -327,6 +327,42 @@
         "observed.diary.future_ols.windows": 9
       },
       "report_sha256": "255d7095d60c3d80d0abab93dd15c365e6f789a06855514a1c4ff65ea5605f46"
+    },
+    "transfer/return_gap.py": {
+      "inputs": [
+        "krone",
+        "pmdata",
+        "diary",
+        "renpho",
+        "withings",
+        "daily-chart"
+      ],
+      "unit": "Recorded returns, averaged within each diary and then across diaries within source",
+      "comparison": "Compare the same point forecast with original and gap-scaled widths under delayed reports.",
+      "protocol": "transfer/RETURN_GAP.md",
+      "report": "transfer/return_gap.json",
+      "counts": {
+        "sources.pmdata.all.n": 980,
+        "sources.pmdata.next_day.n": 478,
+        "sources.pmdata.days_2_to_7.n": 486,
+        "sources.pmdata.over_a_week.n": 16,
+        "sources.lucent.all.n": 1249,
+        "sources.lucent.next_day.n": 1002,
+        "sources.lucent.days_2_to_7.n": 221,
+        "sources.lucent.over_a_week.n": 26,
+        "sources.renpho.all.n": 545,
+        "sources.renpho.next_day.n": 367,
+        "sources.renpho.days_2_to_7.n": 144,
+        "sources.renpho.over_a_week.n": 34,
+        "sources.withings.all.n": 25,
+        "sources.withings.next_day.n": 2,
+        "sources.withings.days_2_to_7.n": 12,
+        "sources.withings.over_a_week.n": 11,
+        "sources.published_chart.all.n": 80,
+        "sources.published_chart.next_day.n": 79,
+        "sources.published_chart.days_2_to_7.n": 1
+      },
+      "report_sha256": "2aca1bfbd2430ffb4ea8c4fcecb5bb5e5d4164049aa7291d2790b3aa98b3cb44"
     }
   }
 }

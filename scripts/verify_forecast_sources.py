@@ -132,10 +132,17 @@ def validate(registry, root=ROOT):
         declared = {sources[key]["sha256"] for key in replay["inputs"]}
         require(len(declared) == len(replay["inputs"]), f"{runner}: duplicate input")
         actual = pins(path)
-        if runner == "transfer/intervals.py":
+        if runner in {"transfer/intervals.py", "transfer/return_gap.py"}:
             for shared in ("validation/replay.py", "transfer/replay.py", "transfer/natural.py", "transfer/pmdata.py"):
                 actual.update(pins(root / shared))
             require('python -B -m transfer.intervals "$RUNNER_TEMP" --check' in workflow, "Missing interval replay")
+        if runner == "transfer/return_gap.py":
+            chart = sources["daily-chart"]["sha256"]
+            require(chart in pins(root / "transfer/paired_scales.py"), "Gap chart source")
+            actual.add(chart)
+            expected_digests = {**load(root / "transfer/intervals.json")["sources"], "chart": chart}
+            require(result["digests"] == expected_digests, "Gap input labels or digests changed")
+            require('python -B -m transfer.return_gap "$RUNNER_TEMP" --check' in workflow, "Missing gap replay")
         if runner == "transfer/consensus/guided.py":
             actual.update(pins(root / "transfer/plateau/study.py"))
             require("python -B -m transfer.consensus.guided --check" in workflow, "Missing guided replay")

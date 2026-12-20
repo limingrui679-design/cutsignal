@@ -1,0 +1,610 @@
+{
+  "metrics": [
+    "coverage",
+    "mean_width_kg",
+    "interval_score_kg"
+  ],
+  "sources": {
+    "pmdata": {
+      "all": {
+        "diaries": 15,
+        "n": 980,
+        "methods": {
+          "local": [
+            0.898798,
+            1.766739,
+            2.404712
+          ],
+          "quarter": [
+            0.897704,
+            1.883392,
+            2.407896
+          ],
+          "half": [
+            0.932916,
+            2.063709,
+            2.503976
+          ],
+          "mix": [
+            0.897651,
+            1.847587,
+            2.41559
+          ]
+        },
+        "mix_minus_local_kg": 0.010878,
+        "improved": 4,
+        "worse": 11,
+        "leave_one_out_kg": [
+          -0.003145,
+          0.026499
+        ]
+      },
+      "next_day": {
+        "diaries": 13,
+        "n": 478,
+        "methods": {
+          "local": [
+            0.918856,
+            1.717624,
+            2.309556
+          ],
+          "quarter": [
+            0.901762,
+            1.595993,
+            2.334338
+          ],
+          "half": [
+            0.89269,
+            1.482108,
+            2.331037
+          ],
+          "mix": [
+            0.90823,
+            1.595191,
+            2.300063
+          ]
+        },
+        "mix_minus_local_kg": -0.009492,
+        "improved": 9,
+        "worse": 4,
+        "leave_one_out_kg": [
+          -0.029202,
+          0.018169
+        ]
+      },
+      "days_2_to_7": {
+        "diaries": 15,
+        "n": 486,
+        "methods": {
+          "local": [
+            0.882607,
+            1.758069,
+            2.462841
+          ],
+          "quarter": [
+            0.895894,
+            2.002987,
+            2.477934
+          ],
+          "half": [
+            0.945756,
+            2.333625,
+            2.630423
+          ],
+          "mix": [
+            0.888401,
+            1.992537,
+            2.522942
+          ]
+        },
+        "mix_minus_local_kg": 0.060101,
+        "improved": 4,
+        "worse": 11,
+        "leave_one_out_kg": [
+          0.042462,
+          0.082928
+        ]
+      },
+      "over_a_week": {
+        "diaries": 5,
+        "n": 16,
+        "methods": {
+          "local": [
+            0.95,
+            1.992039,
+            2.289259
+          ],
+          "quarter": [
+            1.0,
+            3.024923,
+            3.024923
+          ],
+          "half": [
+            1.0,
+            4.3766,
+            4.3766
+          ],
+          "mix": [
+            0.95,
+            2.906505,
+            3.200951
+          ]
+        },
+        "mix_minus_local_kg": 0.911692,
+        "improved": 0,
+        "worse": 5,
+        "leave_one_out_kg": [
+          0.22617,
+          1.138646
+        ]
+      }
+    },
+    "lucent": {
+      "all": {
+        "diaries": 1,
+        "n": 1249,
+        "methods": {
+          "local": [
+            0.903122,
+            1.652553,
+            2.177869
+          ],
+          "quarter": [
+            0.903923,
+            1.653915,
+            2.114236
+          ],
+          "half": [
+            0.900721,
+            1.707373,
+            2.145377
+          ],
+          "mix": [
+            0.89992,
+            1.655703,
+            2.140605
+          ]
+        },
+        "mix_minus_local_kg": -0.037265,
+        "improved": 1,
+        "worse": 0,
+        "leave_one_out_kg": null
+      },
+      "next_day": {
+        "diaries": 1,
+        "n": 1002,
+        "methods": {
+          "local": [
+            0.923154,
+            1.644775,
+            1.947059
+          ],
+          "quarter": [
+            0.907186,
+            1.547061,
+            1.929174
+          ],
+          "half": [
+            0.889222,
+            1.46967,
+            1.939986
+          ],
+          "mix": [
+            0.90519,
+            1.536338,
+            1.928821
+          ]
+        },
+        "mix_minus_local_kg": -0.018239,
+        "improved": 1,
+        "worse": 0,
+        "leave_one_out_kg": null
+      },
+      "days_2_to_7": {
+        "diaries": 1,
+        "n": 221,
+        "methods": {
+          "local": [
+            0.828054,
+            1.690634,
+            2.747594
+          ],
+          "quarter": [
+            0.891403,
+            2.049587,
+            2.519415
+          ],
+          "half": [
+            0.954751,
+            2.559267,
+            2.678733
+          ],
+          "mix": [
+            0.882353,
+            2.12339,
+            2.613509
+          ]
+        },
+        "mix_minus_local_kg": -0.134086,
+        "improved": 1,
+        "worse": 0,
+        "leave_one_out_kg": null
+      },
+      "over_a_week": {
+        "diaries": 1,
+        "n": 26,
+        "methods": {
+          "local": [
+            0.769231,
+            1.628635,
+            6.230272
+          ],
+          "quarter": [
+            0.884615,
+            2.40868,
+            5.802214
+          ],
+          "half": [
+            0.884615,
+            3.626972,
+            5.527304
+          ],
+          "mix": [
+            0.846154,
+            2.280535,
+            6.282753
+          ]
+        },
+        "mix_minus_local_kg": 0.052481,
+        "improved": 0,
+        "worse": 1,
+        "leave_one_out_kg": null
+      }
+    },
+    "renpho": {
+      "all": {
+        "diaries": 1,
+        "n": 545,
+        "methods": {
+          "local": [
+            0.884404,
+            2.013001,
+            3.108201
+          ],
+          "quarter": [
+            0.891743,
+            2.0243,
+            3.031011
+          ],
+          "half": [
+            0.889908,
+            2.156725,
+            3.078181
+          ],
+          "mix": [
+            0.889908,
+            2.018147,
+            3.057646
+          ]
+        },
+        "mix_minus_local_kg": -0.050555,
+        "improved": 1,
+        "worse": 0,
+        "leave_one_out_kg": null
+      },
+      "next_day": {
+        "diaries": 1,
+        "n": 367,
+        "methods": {
+          "local": [
+            0.912807,
+            1.94477,
+            2.555234
+          ],
+          "quarter": [
+            0.896458,
+            1.78754,
+            2.511515
+          ],
+          "half": [
+            0.874659,
+            1.661749,
+            2.524319
+          ],
+          "mix": [
+            0.888283,
+            1.738064,
+            2.518936
+          ]
+        },
+        "mix_minus_local_kg": -0.036299,
+        "improved": 1,
+        "worse": 0,
+        "leave_one_out_kg": null
+      },
+      "days_2_to_7": {
+        "diaries": 1,
+        "n": 144,
+        "methods": {
+          "local": [
+            0.868056,
+            2.131295,
+            3.254009
+          ],
+          "quarter": [
+            0.895833,
+            2.388102,
+            3.296569
+          ],
+          "half": [
+            0.916667,
+            2.878226,
+            3.468846
+          ],
+          "mix": [
+            0.902778,
+            2.442315,
+            3.276631
+          ]
+        },
+        "mix_minus_local_kg": 0.022622,
+        "improved": 0,
+        "worse": 1,
+        "leave_one_out_kg": null
+      },
+      "over_a_week": {
+        "diaries": 1,
+        "n": 34,
+        "methods": {
+          "local": [
+            0.647059,
+            2.248487,
+            8.459449
+          ],
+          "quarter": [
+            0.823529,
+            3.039104,
+            7.513795
+          ],
+          "half": [
+            0.941176,
+            4.443782,
+            7.402052
+          ],
+          "mix": [
+            0.852941,
+            3.244927,
+            7.945086
+          ]
+        },
+        "mix_minus_local_kg": -0.514362,
+        "improved": 1,
+        "worse": 0,
+        "leave_one_out_kg": null
+      }
+    },
+    "withings": {
+      "all": {
+        "diaries": 1,
+        "n": 25,
+        "methods": {
+          "local": [
+            0.84,
+            1.532376,
+            2.246855
+          ],
+          "quarter": [
+            0.92,
+            2.08571,
+            2.347736
+          ],
+          "half": [
+            1.0,
+            2.907198,
+            2.907198
+          ],
+          "mix": [
+            0.84,
+            1.637058,
+            2.349261
+          ]
+        },
+        "mix_minus_local_kg": 0.102407,
+        "improved": 0,
+        "worse": 1,
+        "leave_one_out_kg": null
+      },
+      "next_day": {
+        "diaries": 1,
+        "n": 2,
+        "methods": {
+          "local": [
+            1.0,
+            1.540489,
+            1.540489
+          ],
+          "quarter": [
+            1.0,
+            1.516254,
+            1.516254
+          ],
+          "half": [
+            1.0,
+            1.450028,
+            1.450028
+          ],
+          "mix": [
+            1.0,
+            1.537721,
+            1.537721
+          ]
+        },
+        "mix_minus_local_kg": -0.002768,
+        "improved": 1,
+        "worse": 0,
+        "leave_one_out_kg": null
+      },
+      "days_2_to_7": {
+        "diaries": 1,
+        "n": 12,
+        "methods": {
+          "local": [
+            0.75,
+            1.494771,
+            2.366798
+          ],
+          "quarter": [
+            0.916667,
+            1.942314,
+            2.35753
+          ],
+          "half": [
+            1.0,
+            2.632668,
+            2.632668
+          ],
+          "mix": [
+            0.75,
+            1.59442,
+            2.465636
+          ]
+        },
+        "mix_minus_local_kg": 0.098838,
+        "improved": 0,
+        "worse": 1,
+        "leave_one_out_kg": null
+      },
+      "over_a_week": {
+        "diaries": 1,
+        "n": 11,
+        "methods": {
+          "local": [
+            0.909091,
+            1.571925,
+            2.244438
+          ],
+          "quarter": [
+            0.909091,
+            2.345678,
+            2.488231
+          ],
+          "half": [
+            1.0,
+            3.471624,
+            3.471624
+          ],
+          "mix": [
+            0.909091,
+            1.701633,
+            2.36986
+          ]
+        },
+        "mix_minus_local_kg": 0.125423,
+        "improved": 0,
+        "worse": 1,
+        "leave_one_out_kg": null
+      }
+    },
+    "published_chart": {
+      "all": {
+        "diaries": 1,
+        "n": 80,
+        "methods": {
+          "local": [
+            0.9,
+            1.667522,
+            2.260702
+          ],
+          "quarter": [
+            0.9,
+            1.634038,
+            2.209331
+          ],
+          "half": [
+            0.9,
+            1.528064,
+            2.151732
+          ],
+          "mix": [
+            0.8875,
+            1.540233,
+            2.16631
+          ]
+        },
+        "mix_minus_local_kg": -0.094392,
+        "improved": 1,
+        "worse": 0,
+        "leave_one_out_kg": null
+      },
+      "next_day": {
+        "diaries": 1,
+        "n": 79,
+        "methods": {
+          "local": [
+            0.911392,
+            1.666807,
+            2.22245
+          ],
+          "quarter": [
+            0.911392,
+            1.629556,
+            2.200516
+          ],
+          "half": [
+            0.898734,
+            1.519731,
+            2.151293
+          ],
+          "mix": [
+            0.898734,
+            1.534136,
+            2.160793
+          ]
+        },
+        "mix_minus_local_kg": -0.061657,
+        "improved": 1,
+        "worse": 0,
+        "leave_one_out_kg": null
+      },
+      "days_2_to_7": {
+        "diaries": 1,
+        "n": 1,
+        "methods": {
+          "local": [
+            0.0,
+            1.724016,
+            5.282616
+          ],
+          "quarter": [
+            0.0,
+            1.988112,
+            2.905755
+          ],
+          "half": [
+            1.0,
+            2.186374,
+            2.186374
+          ],
+          "mix": [
+            0.0,
+            2.021842,
+            2.602181
+          ]
+        },
+        "mix_minus_local_kg": -2.680435,
+        "improved": 1,
+        "worse": 0,
+        "leave_one_out_kg": null
+      },
+      "over_a_week": null
+    }
+  },
+  "digests": {
+    "s1": "bab8ba05988432190a1a04fddf8d040f0cfaa962c2ef5f996561416cf1ab6b7e",
+    "pmdata": "9ea7d79a6134333ced2de684ff7c25245222eb0e68e0d314faf740ead2132d6f",
+    "lucent": "0a6cd5875b4276519fea9617b51f8de6108f4bf25898c9994c31d7ac898a16d6",
+    "renpho": "06eb61d89b76f99121766cfdaa99f1b867812c50d2f56353ab8549030ab3fe0b",
+    "withings": "80c4eac7368aad68a6ee600248d8dec24dc1506c5e267f4bf121b28ce48aacc2",
+    "chart": "b4ee52c1e6c5d93f28f30510b8c21ec7ae0fb619aed01ffbae419550f6479983"
+  }
+}
